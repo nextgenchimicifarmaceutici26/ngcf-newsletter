@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Principio Attivo — Newsletter NextGen Chimici Farmaceutici</title>
+  <meta name="description" content="Principio Attivo: la newsletter mensile di NextGen Chimici Farmaceutici. Da colleghi a colleghi, solo ciò che conta davvero nella chimica farmaceutica italiana ed europea.">
+
+  <!-- Google Fonts: Plus Jakarta Sans (Titoli & Brand) + Inter (Testo leggibile) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Firebase SDK Compat (App, Auth, Realtime Database) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ng: {
+              navy: '#122c44',
+              navyLight: '#1b3e5e',
+              ocean: '#1f7a96',
+              cyan: '#32a8b8',
+              cyanSoft: '#eaf7f9',
+              bg: '#f4f7f9',
+              border: '#dce5ec'
+            }
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f4f7f9;
+      color: #122c44;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-heading {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .nav-pill.active {
+      color: #1f7a96;
+      border-bottom-color: #32a8b8;
+      font-weight: 700;
+    }
+
+    /* Stili per la modalità Modifica Testi nel browser */
+    body.is-editing [data-editable="true"] {
+      outline: 1.5px dashed rgba(50, 168, 184, 0.65);
+      outline-offset: 3px;
+      border-radius: 6px;
+      transition: background-color 0.15s ease, outline-color 0.15s ease;
+      cursor: text;
+    }
+
+    body.is-editing [data-editable="true"]:hover {
+      outline-color: #1f7a96;
+      background-color: rgba(234, 247, 249, 0.55);
+    }
+
+    body.is-editing [data-editable="true"]:focus {
+      outline: 2px solid #32a8b8;
+      background-color: #eaf7f9;
+    }
+
+    body.is-editing [data-edit-link],
+    body.is-editing [data-ics-btn] {
+      position: relative;
+      outline: 1.5px dashed #f59e0b;
+      outline-offset: 2px;
+      cursor: pointer !important;
+    }
+
+    body.is-editing .edit-item-controls {
+      display: inline-flex !important;
+    }
+
+    @media print {
+      @page {
+        margin: 1.4cm;
+        size: A4 portrait;
+      }
+
+      body {
+        background-color: #ffffff !important;
+        color: #122c44 !important;
+        font-size: 10pt;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      section, article, .print-card {
+        box-shadow: none !important;
+        border-color: #cbd5e1 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, system-ui, -apple-system, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.sticky{position:sticky}.inset-0{inset:0px}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.top-0{top:0px}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mt-1{margin-top:0.25rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mt-0\.5{margin-top:0.125rem}.mt-1\.5{margin-top:0.375rem}.mt-2{margin-top:0.5rem}.mt-2\.5{margin-top:0.625rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:0.375rem}.h-2{height:0.5rem}.h-2\.5{height:0.625rem}.h-20{height:5rem}.h-3\.5{height:0.875rem}.h-full{height:100%}.max-h-\[92vh\]{max-height:92vh}.w-1\.5{width:0.375rem}.w-2{width:0.5rem}.w-2\.5{width:0.625rem}.w-20{width:5rem}.w-3\.5{width:0.875rem}.w-full{width:100%}.min-w-\[92px\]{min-width:92px}.max-w-3xl{max-width:48rem}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.shrink-0{flex-shrink:0}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-pointer{cursor:pointer}.scroll-mt-16{scroll-margin-top:4rem}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-2\.5{gap:0.625rem}.gap-3\.5{gap:0.875rem}.gap-x-3{column-gap:0.75rem}.gap-y-1{row-gap:0.25rem}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-ng-border > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(220 229 236 / var(--tw-divide-opacity, 1))}.self-start{align-self:flex-start}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.scroll-smooth{scroll-behavior:smooth}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-md{border-radius:0.375rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-l-4{border-left-width:4px}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36 / var(--tw-border-opacity, 1))}.border-emerald-400\/30{border-color:rgb(52 211 153 / 0.3)}.border-ng-border{--tw-border-opacity:1;border-color:rgb(220 229 236 / var(--tw-border-opacity, 1))}.border-ng-cyan\/40{border-color:rgb(50 168 184 / 0.4)}.border-ng-navyLight{--tw-border-opacity:1;border-color:rgb(27 62 94 / var(--tw-border-opacity, 1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-transparent{border-color:transparent}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-ng-cyan{--tw-border-opacity:1;border-color:rgb(50 168 184 / var(--tw-border-opacity, 1))}.border-ng-cyan\/30{border-color:rgb(50 168 184 / 0.3)}.border-ng-cyan\/35{border-color:rgb(50 168 184 / 0.35)}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/80{border-color:rgb(226 232 240 / 0.8)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-500\/20{background-color:rgb(16 185 129 / 0.2)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-ng-bg{--tw-bg-opacity:1;background-color:rgb(244 247 249 / var(--tw-bg-opacity, 1))}.bg-ng-cyan{--tw-bg-opacity:1;background-color:rgb(50 168 184 / var(--tw-bg-opacity, 1))}.bg-ng-cyanSoft{--tw-bg-opacity:1;background-color:rgb(234 247 249 / var(--tw-bg-opacity, 1))}.bg-ng-navy{--tw-bg-opacity:1;background-color:rgb(18 44 68 / var(--tw-bg-opacity, 1))}.bg-ng-ocean{--tw-bg-opacity:1;background-color:rgb(31 122 150 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-900\/50{background-color:rgb(15 23 42 / 0.5)}.bg-slate-900\/55{background-color:rgb(15 23 42 / 0.55)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-ng-bg\/70{background-color:rgb(244 247 249 / 0.7)}.bg-ng-cyanSoft\/65{background-color:rgb(234 247 249 / 0.65)}.fill-current{fill:currentColor}.object-contain{object-fit:contain}.p-1\.5{padding:0.375rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-5{padding:1.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-7{padding-top:1.75rem;padding-bottom:1.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-3{padding-bottom:0.75rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.pt-4{padding-top:1rem}.pt-5{padding-top:1.25rem}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-widest{letter-spacing:0.1em}.tracking-wider{letter-spacing:0.05em}.text-\[\#0A66C2\]{--tw-text-opacity:1;color:rgb(10 102 194 / var(--tw-text-opacity, 1))}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208 / var(--tw-text-opacity, 1))}.text-ng-cyan{--tw-text-opacity:1;color:rgb(50 168 184 / var(--tw-text-opacity, 1))}.text-ng-navy{--tw-text-opacity:1;color:rgb(18 44 68 / var(--tw-text-opacity, 1))}.text-ng-ocean{--tw-text-opacity:1;color:rgb(31 122 150 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.selection\:bg-ng-cyan *::selection{--tw-bg-opacity:1;background-color:rgb(50 168 184 / var(--tw-bg-opacity, 1))}.selection\:text-white *::selection{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.selection\:bg-ng-cyan::selection{--tw-bg-opacity:1;background-color:rgb(50 168 184 / var(--tw-bg-opacity, 1))}.selection\:text-white::selection{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:border-ng-cyan:hover{--tw-border-opacity:1;border-color:rgb(50 168 184 / var(--tw-border-opacity, 1))}.hover\:border-ng-cyan\/60:hover{border-color:rgb(50 168 184 / 0.6)}.hover\:bg-emerald-500:hover{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.hover\:bg-ng-cyan:hover{--tw-bg-opacity:1;background-color:rgb(50 168 184 / var(--tw-bg-opacity, 1))}.hover\:bg-ng-navy:hover{--tw-bg-opacity:1;background-color:rgb(18 44 68 / var(--tw-bg-opacity, 1))}.hover\:bg-ng-ocean:hover{--tw-bg-opacity:1;background-color:rgb(31 122 150 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/20:hover{background-color:rgb(255 255 255 / 0.2)}.hover\:bg-ng-cyanSoft:hover{--tw-bg-opacity:1;background-color:rgb(234 247 249 / var(--tw-bg-opacity, 1))}.hover\:bg-ng-navyLight:hover{--tw-bg-opacity:1;background-color:rgb(27 62 94 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-600:hover{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.hover\:text-ng-navy:hover{--tw-text-opacity:1;color:rgb(18 44 68 / var(--tw-text-opacity, 1))}.hover\:text-ng-ocean:hover{--tw-text-opacity:1;color:rgb(31 122 150 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:text-ng-cyan:hover{--tw-text-opacity:1;color:rgb(50 168 184 / var(--tw-text-opacity, 1))}.focus\:border-ng-ocean:focus{--tw-border-opacity:1;border-color:rgb(31 122 150 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:h-24{height:6rem}.sm\:w-24{width:6rem}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:justify-between{justify-content:space-between}.sm\:gap-5{gap:1.25rem}.sm\:gap-6{gap:1.5rem}.sm\:self-center{align-self:center}.sm\:p-5{padding:1.25rem}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-9{padding-top:2.25rem;padding-bottom:2.25rem}.sm\:py-10{padding-top:2.5rem;padding-bottom:2.5rem}.sm\:text-left{text-align:left}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-\[15\.5px\]{font-size:15.5px}.sm\:text-\[15px\]{font-size:15px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}</style></head>
+<body class="bg-ng-bg text-ng-navy selection:bg-ng-cyan selection:text-white">
+
+  <!-- Contenitore Notifiche Toast (Sostituisce alert()) -->
+  <div id="toast-container" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Modale Modifica Link o Promemoria Calendario (.ics) -->
+  <div id="link-ics-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-ng-border shadow-xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 id="modal-editor-title" class="text-base font-extrabold text-ng-navy">Modifica collegamento</h3>
+        <button id="close-modal-editor" type="button" class="text-slate-400 hover:text-ng-navy text-sm font-bold px-2 py-1 rounded-lg cursor-pointer">✕</button>
+      </div>
+
+      <!-- Campi per URL Link -->
+      <div id="modal-url-fields" class="space-y-3 hidden">
+        <div>
+          <label for="modal-url-input" class="block text-xs font-bold text-ng-navy mb-1">Indirizzo URL di destinazione (https://...)</label>
+          <input id="modal-url-input" type="url" placeholder="https://doi.org/..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-ng-ocean">
+        </div>
+      </div>
+
+      <!-- Campi per Evento Calendario .ics -->
+      <div id="modal-ics-fields" class="space-y-3 hidden">
+        <div>
+          <label for="modal-ics-title" class="block text-xs font-bold text-ng-navy mb-1">Titolo promemoria calendario</label>
+          <input id="modal-ics-title" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-ng-ocean">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="modal-ics-date" class="block text-xs font-bold text-ng-navy mb-1">Data inizio</label>
+            <input id="modal-ics-date" type="date" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-ng-ocean">
+          </div>
+          <div>
+            <label for="modal-ics-days" class="block text-xs font-bold text-ng-navy mb-1">Durata (giorni)</label>
+            <input id="modal-ics-days" type="number" min="1" max="30" value="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-ng-ocean">
+          </div>
+        </div>
+        <div>
+          <label for="modal-ics-location" class="block text-xs font-bold text-ng-navy mb-1">Luogo o piattaforma</label>
+          <input id="modal-ics-location" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-ng-ocean">
+        </div>
+        <div>
+          <label for="modal-ics-desc" class="block text-xs font-bold text-ng-navy mb-1">Descrizione breve</label>
+          <textarea id="modal-ics-desc" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-ng-ocean"></textarea>
+        </div>
+      </div>
+
+      <div class="pt-2 flex items-center justify-end gap-2 border-t border-slate-100">
+        <button id="cancel-modal-editor" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">Annulla</button>
+        <button id="save-modal-editor" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-ng-ocean hover:bg-ng-cyan text-white cursor-pointer">Applica modifica</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Configura Firebase -->
+  <div id="firebase-config-modal" class="no-print fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl border border-ng-border shadow-xl max-w-lg w-full p-6 space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+          <h3 class="text-base font-extrabold text-ng-navy">Configura Firebase (Sync Team Remoto)</h3>
+        </div>
+        <button id="close-fb-config-modal" type="button" class="text-slate-400 hover:text-ng-navy text-sm font-bold px-2 py-1 rounded-lg cursor-pointer">✕</button>
+      </div>
+
+      <p class="text-xs text-slate-600 leading-relaxed bg-ng-bg p-3 rounded-xl border border-ng-border">
+        Incolla qui i 4 parametri del tuo progetto <strong>Firebase</strong> (li trovi in <em>Impostazioni progetto → Le tue app → App Web</em>). Poi clicca su <strong>Scarica index.html configurato</strong> per ottenere il file pronto da caricare su GitHub Pages o Firebase Hosting per tutto il team.
+      </p>
+
+      <div class="space-y-3">
+        <div>
+          <label for="fb-cfg-apiKey" class="block text-xs font-bold text-ng-navy mb-1">apiKey</label>
+          <input id="fb-cfg-apiKey" type="text" placeholder="AIzaSy..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono focus:outline-none focus:border-ng-ocean">
+        </div>
+        <div>
+          <label for="fb-cfg-authDomain" class="block text-xs font-bold text-ng-navy mb-1">authDomain</label>
+          <input id="fb-cfg-authDomain" type="text" placeholder="tuo-progetto.firebaseapp.com" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono focus:outline-none focus:border-ng-ocean">
+        </div>
+        <div>
+          <label for="fb-cfg-databaseURL" class="block text-xs font-bold text-ng-navy mb-1">databaseURL</label>
+          <input id="fb-cfg-databaseURL" type="url" placeholder="https://tuo-progetto-default-rtdb.europe-west1.firebasedatabase.app" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono focus:outline-none focus:border-ng-ocean">
+        </div>
+        <div>
+          <label for="fb-cfg-projectId" class="block text-xs font-bold text-ng-navy mb-1">projectId</label>
+          <input id="fb-cfg-projectId" type="text" placeholder="tuo-progetto" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono focus:outline-none focus:border-ng-ocean">
+        </div>
+      </div>
+
+      <div class="pt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100">
+        <button id="save-fb-config-local-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-ng-navy cursor-pointer">
+          Salva nel browser
+        </button>
+        <button id="export-configured-html-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-ng-ocean hover:bg-ng-cyan text-white shadow-xs cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+          </svg>
+          <span>Scarica index.html configurato</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Pubblica su Cloud (Login Redazione Firebase Email/Password) -->
+  <div id="firebase-publish-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-ng-border shadow-xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          <h3 class="text-base font-extrabold text-ng-navy">Pubblica aggiornamento su Cloud</h3>
+        </div>
+        <button id="close-fb-publish-modal" type="button" class="text-slate-400 hover:text-ng-navy text-sm font-bold px-2 py-1 rounded-lg cursor-pointer">✕</button>
+      </div>
+
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Inserisci le tue credenziali redazionali <strong>NextGen</strong> per pubblicare subito le modifiche online per tutto il team e i lettori.
+      </p>
+
+      <form id="firebase-publish-form" class="space-y-3">
+        <div>
+          <label for="fb-pub-email" class="block text-xs font-bold text-ng-navy mb-1">Email redazione</label>
+          <input id="fb-pub-email" type="email" required="" placeholder="nome@nextgenchimici.it" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-ng-ocean">
+        </div>
+        <div>
+          <label for="fb-pub-password" class="block text-xs font-bold text-ng-navy mb-1">Password</label>
+          <input id="fb-pub-password" type="password" required="" placeholder="••••••••" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-ng-ocean">
+        </div>
+
+        <div id="fb-publish-error" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 text-xs font-medium text-rose-700"></div>
+
+        <div class="pt-2 flex items-center justify-end gap-2 border-t border-slate-100">
+          <button id="cancel-fb-publish-modal" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">Annulla</button>
+          <button id="confirm-fb-publish-btn" type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-xs cursor-pointer">
+            <span>Autentica e Pubblica</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 1. BARRA SUPERIORE DI UTILITÀ EDITORIALE (Nascosta in stampa) -->
+  <div class="no-print bg-ng-navy text-slate-200 text-xs border-b border-ng-navyLight">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2 font-medium text-slate-200">
+        <span class="inline-block w-2 h-2 rounded-full bg-ng-cyan"></span>
+        <span data-editable="true">N. 01 · Dicembre 2026 · Lettura: 3 min</span>
+        <span id="cloud-sync-badge" class="hidden inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="cloud-sync-text">Online</span>
+        </span>
+      </div>
+
+      <!-- Strumenti Editoriali: Modifica testi, Pubblica su Cloud, Configura Firebase, Salva HTML, Logo PNG, PDF -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="toggle-edit-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-ng-cyan hover:bg-ng-ocean text-ng-navy hover:text-white font-bold transition-colors cursor-pointer shadow-xs" title="Attiva la modifica diretta di titoli, paragrafi, link e date">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+          </svg>
+          <span id="toggle-edit-label">Modifica testi</span>
+        </button>
+
+        <button id="publish-cloud-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition-colors cursor-pointer shadow-xs" title="Pubblica le modifiche online su Firebase per tutto il team">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+          </svg>
+          <span>Pubblica su Cloud</span>
+        </button>
+
+        <button id="open-fb-config-btn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-amber-200 font-semibold transition-colors cursor-pointer" title="Inserisci le chiavi Firebase del team e scarica index.html pronto">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+          </svg>
+          <span>Configura Firebase</span>
+        </button>
+
+        <button id="save-html-btn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold transition-colors cursor-pointer" title="Scarica una copia locale del file HTML aggiornato">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+          </svg>
+          <span>Salva HTML</span>
+        </button>
+
+        <label for="local-logo-input" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-medium transition-colors cursor-pointer" title="Carica il file PNG ufficiale del logo dal tuo computer">
+          <svg class="w-3.5 h-3.5 text-ng-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+          </svg>
+          <span>Logo PNG</span>
+          <input id="local-logo-input" type="file" accept="image/*" class="hidden">
+        </label>
+
+        <button id="reset-logo-btn" type="button" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 font-medium transition-colors cursor-pointer" title="Torna al logo vettoriale incorporato">
+          <span>Ripristina SVG</span>
+        </button>
+
+        <button onclick="window.print()" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold transition-colors cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+          </svg>
+          <span>PDF</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Banner guida quando "Modifica testi" è attivo -->
+    <div id="edit-mode-banner" class="hidden bg-amber-500 text-slate-950 px-4 py-2 text-center text-xs font-semibold border-t border-amber-400">
+      ✏️ Modalità modifica attiva: clicca su qualsiasi testo per scriverci sopra, clicca su link o pulsanti calendario per cambiarne URL/data, poi premi <strong>Pubblica su Cloud</strong> (o <strong>Salva HTML</strong>).
+    </div>
+  </div>
+
+  <!-- 2. TESTATA EDITORIALE CON LOGO UFFICIALE NEXTGEN -->
+  <header class="bg-white border-b border-ng-border">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-7 sm:py-9 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+      
+      <!-- Logo Lockup Ufficiale NextGen Chimici Farmaceutici -->
+      <div class="flex items-center gap-4 sm:gap-5">
+        <!-- Contenitore Logo Quadrato (SVG fedele al logo ufficiale o PNG locale salvato) -->
+        <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white border border-ng-border p-1.5 flex items-center justify-center shrink-0 shadow-xs overflow-hidden">
+          <!-- Immagine da file locale (mostrata solo se caricata dall'utente) -->
+          <img id="custom-logo-img" src="" alt="Logo NextGen Chimici Farmaceutici" class="hidden w-full h-full object-contain">
+
+          <!-- Ricreazione vettoriale SVG fedele al logo NextGen Chimici Farmaceutici -->
+          <svg id="inline-ng-logo" class="w-full h-full" viewBox="0 0 200 185" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NextGen Chimici Farmaceutici">
+            <defs>
+              <!-- Gradiente dal ciano brillante (#32a8b8) al blu profondo (#122c44) -->
+              <linearGradient id="ngRibbonGrad" x1="145" y1="20" x2="55" y2="115" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#32a8b8"></stop>
+                <stop offset="52%" stop-color="#1f7a96"></stop>
+                <stop offset="100%" stop-color="#122c44"></stop>
+              </linearGradient>
+              <linearGradient id="capsuleTopGrad" x1="112" y1="22" x2="146" y2="56" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38b6c7"></stop>
+                <stop offset="100%" stop-color="#1f7a96"></stop>
+              </linearGradient>
+            </defs>
+
+            <!-- Capsula farmaceutica inclinata a 45 gradi (metà superiore ciano brillante) -->
+            <g transform="rotate(45 112 52)">
+              <!-- Metà superiore capsula (cap) -->
+              <path d="M96 52 V28 C96 19.163 103.163 12 112 12 C120.837 12 128 19.163 128 28 V52 Z" fill="url(#capsuleTopGrad)"></path>
+              <!-- Riflesso bianco ad arco sulla capsula -->
+              <path d="M119 24 C121.5 26.5 122.5 30 122.5 35" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.9"></path>
+              <!-- Metà inferiore capsula (corpo aperto con nodi molecolari) -->
+              <path d="M96 52 V76 C96 84.837 103.163 92 112 92 C120.837 92 128 84.837 128 76 V52" stroke="#163b5c" stroke-width="4.2" stroke-linecap="round"></path>
+              <!-- Struttura molecolare ball-and-stick dentro la capsula -->
+              <line x1="104" y1="62" x2="112" y2="70" stroke="#1f7a96" stroke-width="2.4"></line>
+              <line x1="112" y1="70" x2="120" y2="63" stroke="#1f7a96" stroke-width="2.4"></line>
+              <line x1="112" y1="70" x2="112" y2="81" stroke="#122c44" stroke-width="2.4"></line>
+              <circle cx="104" cy="62" r="3.4" fill="#32a8b8"></circle>
+              <circle cx="120" cy="63" r="3.2" fill="#32a8b8"></circle>
+              <circle cx="112" cy="70" r="3.8" fill="#1f7a96"></circle>
+              <circle cx="112" cy="81" r="3.4" fill="#122c44"></circle>
+            </g>
+
+            <!-- Monogramma continuo N + G intrecciato -->
+            <!-- Gamba sinistra della N + anello inferiore sinistro -->
+            <path d="M54 68 V34 C54 27 62 24 67 29 L115 79 C125 89 139 87 145 77 C150 68 146 57 137 54 L126 51" stroke="url(#ngRibbonGrad)" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <!-- Curva inferiore della G che abbraccia la base -->
+            <path d="M84 63 L64 83 C54 93 58 109 72 111 C84 113 96 105 107 95 L146 95" stroke="#122c44" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"></path>
+
+            <!-- Testo marchio integrato: NextGen / Chimici Farmaceutici -->
+            <text x="100" y="145" text-anchor="middle" fill="#122c44" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="30" letter-spacing="-0.6">
+              NextGen
+            </text>
+            <text x="100" y="167" text-anchor="middle" fill="#1f7a96" font-family="'Inter', sans-serif" font-weight="600" font-size="14.5" letter-spacing="0.2">
+              Chimici Farmaceutici
+            </text>
+          </svg>
+        </div>
+
+        <!-- Titolo Newsletter e Sottotitolo -->
+        <div>
+          <span data-editable="true" class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-ng-ocean bg-ng-cyanSoft px-2.5 py-1 rounded-full mb-1.5">
+            La newsletter di NextGen
+          </span>
+          <h1 data-editable="true" class="text-2xl sm:text-3xl font-extrabold text-ng-navy tracking-tight leading-tight">
+            Principio Attivo
+          </h1>
+          <p data-editable="true" class="mt-1 text-xs sm:text-sm text-slate-600 leading-snug">
+            Idee, studi italiani e opportunità per chi fa ricerca oggi.
+          </p>
+        </div>
+      </div>
+
+      <!-- Pulsante Community LinkedIn -->
+      <div class="self-start sm:self-center shrink-0">
+        <a href="https://www.linkedin.com" data-edit-link="true" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold bg-ng-cyanSoft text-ng-navy hover:bg-ng-navy hover:text-white border border-ng-cyan/40 transition-colors">
+          <svg class="w-3.5 h-3.5 fill-current text-[#0A66C2]" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+          </svg>
+          <span data-editable="true">La nostra pagina LinkedIn</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. BARRA DI NAVIGAZIONE RAPIDA STICKY -->
+  <nav aria-label="Indice del numero" class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-ng-border">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <ul id="jump-nav" class="flex items-center gap-3 sm:gap-6 overflow-x-auto no-scrollbar text-xs sm:text-sm font-medium text-slate-600">
+        <li><a href="#in-breve" class="nav-pill active inline-block whitespace-nowrap py-3 border-b-2 border-transparent hover:text-ng-ocean transition-colors">01. In Breve</a></li>
+        <li><a href="#focus-ricerca" class="nav-pill inline-block whitespace-nowrap py-3 border-b-2 border-transparent hover:text-ng-ocean transition-colors">02. Focus Ricerca</a></li>
+        <li><a href="#dove-ci-vediamo" class="nav-pill inline-block whitespace-nowrap py-3 border-b-2 border-transparent hover:text-ng-ocean transition-colors">03. Dove ci vediamo</a></li>
+        <li><a href="#occasioni" class="nav-pill inline-block whitespace-nowrap py-3 border-b-2 border-transparent hover:text-ng-ocean transition-colors">04. Occasioni per noi</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- CONTENITORE PRINCIPALE A COLONNA SINGOLA -->
+  <main id="newsletter-content" class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
+
+    <!-- SALUTO EDITORIALE PERSONALE ("DA COLLEGHI A COLLEGHI") -->
+    <div class="bg-white rounded-2xl border border-ng-border p-6 sm:p-7 shadow-2xs">
+      <p data-editable="true" class="text-sm sm:text-[15.5px] text-slate-700 leading-relaxed">
+        Ciao collega, benvenuta/o in <strong class="text-ng-navy">Principio Attivo</strong> — il nostro appuntamento mensile per fare il punto su ciò che conta davvero nella chimica farmaceutica italiana ed europea, senza fronzoli. L'abbiamo pensata noi di <strong class="text-ng-ocean">NextGen</strong> per leggersi tutta d'un fiato davanti a un caffè tra una colonna cromatografica e un meeting di gruppo.
+      </p>
+    </div>
+
+    <!-- SEZIONE 01: IN BREVE (3 PUNTI RAPIDI) -->
+    <section id="in-breve" class="scroll-mt-16 rounded-2xl bg-ng-cyanSoft border border-ng-cyan/35 p-6 sm:p-7">
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <h2 data-editable="true" class="text-base sm:text-lg font-extrabold text-ng-navy tracking-tight">
+          01. In Breve · Tutto il numero in 3 punti
+        </h2>
+        <span data-editable="true" class="text-[11px] font-bold text-ng-ocean bg-white px-2.5 py-0.5 rounded-full border border-ng-cyan/30">
+          30 sec
+        </span>
+      </div>
+
+      <ul class="space-y-3 text-sm sm:text-[15px] text-slate-800 leading-relaxed">
+        <li class="flex items-start gap-3">
+          <span class="mt-2 w-2 h-2 rounded-full bg-ng-cyan shrink-0"></span>
+          <span data-editable="true">
+            <strong class="text-ng-navy">Ricerca Made in Italy:</strong> ogni mese accendiamo i riflettori su uno studio appena uscito dai laboratori universitari o R&amp;D italiani.
+          </span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="mt-2 w-2 h-2 rounded-full bg-ng-cyan shrink-0"></span>
+          <span data-editable="true">
+            <strong class="text-ng-navy">Agenda 2027 a portata di clic:</strong> tre appuntamenti chiave tra scuole primaverili SCI-DCF, webinar e simposi europei con promemoria calendario .ics.
+          </span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="mt-2 w-2 h-2 rounded-full bg-ng-cyan shrink-0"></span>
+          <span data-editable="true">
+            <strong class="text-ng-navy">Bandi e posizioni selezionate:</strong> un assegno di ricerca in Italia e un Travel Grant europeo da tenere d'occhio prima di gennaio.
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- SEZIONE 02: FOCUS RICERCA — DALL'ITALIA (TEMPLATE EDITORIALE PRONTO ALL'USO) -->
+    <section id="focus-ricerca" class="scroll-mt-16 bg-white rounded-2xl border border-ng-border p-6 sm:p-8 shadow-2xs">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span data-editable="true" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ng-ocean bg-ng-cyanSoft px-3 py-1 rounded-full">
+          02. Focus Ricerca · Dall'Italia
+        </span>
+        <span data-editable="true" class="text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-md">
+          Studio italiano del mese
+        </span>
+      </div>
+
+      <!-- Titolo e Metadati dello Studio -->
+      <h2 data-editable="true" class="text-xl sm:text-2xl font-bold text-ng-navy tracking-tight leading-snug">
+        Progettazione razionale di nuovi degradatori selettivi (PROTAC) di chinasi
+      </h2>
+
+      <div class="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-slate-600">
+        <span data-editable="true"><strong class="text-ng-navy">Autori:</strong> Gruppo di Chimica Farmaceutica, Dipartimento di Scienze del Farmaco — Ateneo Italiano</span>
+        <span class="hidden sm:inline text-slate-300">•</span>
+        <span data-editable="true"><strong class="text-ng-ocean">Journal of Medicinal Chemistry, 2026</strong></span>
+      </div>
+
+      <!-- Blocco A: Di cosa parla in 3 righe -->
+      <div class="mt-5 space-y-4">
+        <div class="rounded-xl bg-ng-bg border border-ng-border p-4 sm:p-5">
+          <h3 data-editable="true" class="text-xs font-bold uppercase tracking-wider text-ng-navy mb-1.5">
+            Di cosa parla in 3 righe
+          </h3>
+          <p data-editable="true" class="text-sm text-slate-700 leading-relaxed">
+            Riassumi qui in 3 frasi semplici l'idea centrale dello studio: qual era il problema biologico o sintetico, quale strategia chimico-farmaceutica ha adottato il gruppo italiano e qual è il risultato principale ottenuto in vitro o in vivo.
+          </p>
+        </div>
+
+        <!-- Blocco B: Perché ci piace (il commento di NextGen) -->
+        <div class="rounded-xl bg-ng-cyanSoft/65 border-l-4 border-ng-cyan p-4 sm:p-5">
+          <h3 data-editable="true" class="text-xs font-bold uppercase tracking-wider text-ng-ocean mb-1.5">
+            Perché ci piace · Il commento di NextGen
+          </h3>
+          <p data-editable="true" class="text-sm text-slate-800 leading-relaxed">
+            “Ci colpisce l'eleganza sintetica con cui il gruppo ha ottimizzato il linker mantenendo un ottimo profilo di permeabilità cellulare — un bell'esempio di come la chimica farmaceutica accademica italiana sappia affrontare target complessi con soluzioni concrete.”
+          </p>
+        </div>
+      </div>
+
+      <!-- Link allo studio + Callout invio paper da parte dei lettori -->
+      <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <a href="https://doi.org/" data-edit-link="true" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-ng-ocean hover:text-ng-cyan transition-colors">
+          <span data-editable="true">Leggi lo studio completo (DOI)</span>
+          <span aria-hidden="true">→</span>
+        </a>
+
+        <a href="#proponi-contributo" class="no-print inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-ng-navy bg-ng-bg px-3 py-1.5 rounded-lg border border-ng-border transition-colors">
+          <span>Hai pubblicato un paper con il tuo lab? Segnalacelo →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SEZIONE 03: DOVE CI VEDIAMO (EVENTI & SCADENZE CON DOWNLOAD .ICS) -->
+    <section id="dove-ci-vediamo" class="scroll-mt-16 bg-white rounded-2xl border border-ng-border p-6 sm:p-8 shadow-2xs">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span data-editable="true" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ng-navy bg-ng-bg px-3 py-1 rounded-full border border-ng-border">
+          03. Dove ci vediamo · Eventi &amp; Scadenze
+        </span>
+        <span class="text-xs font-medium text-slate-500">Salva le date in un clic</span>
+      </div>
+
+      <h2 data-editable="true" class="text-xl sm:text-2xl font-bold text-ng-navy tracking-tight">
+        Tre appuntamenti da segnare in agenda
+      </h2>
+      <p data-editable="true" class="mt-1.5 text-xs sm:text-sm text-slate-600">
+        Niente elenchi infiniti: solo le date che contano davvero nei prossimi mesi per la nostra community.
+      </p>
+
+      <div id="events-list" class="mt-5 divide-y divide-ng-border border-t border-b border-ng-border">
+        <!-- Appuntamento 1 -->
+        <div class="event-row py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start sm:items-center gap-3.5">
+            <span data-editable="true" class="shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-100 text-amber-900 border border-amber-200 text-center min-w-[92px]">
+              31 Gen 2027
+            </span>
+            <div>
+              <h3 data-editable="true" class="text-sm sm:text-base font-bold text-ng-navy leading-snug">
+                Scadenza Premi EFMC &amp; EFMC-YSN PhD Prize 2027
+              </h3>
+              <p data-editable="true" class="text-xs text-slate-600 mt-0.5">
+                Candidature online · Riconoscimenti per dottorandi e giovani ricercatori
+              </p>
+            </div>
+          </div>
+
+          <div class="no-print self-start sm:self-center shrink-0 flex items-center gap-1.5">
+            <button type="button" data-ics-btn="true" data-ics-title="Scadenza: Premi EFMC &amp; EFMC-YSN PhD Prize 2027" data-ics-date="20270131" data-ics-days="1" data-ics-location="Candidatura Online — EFMC" data-ics-desc="Termine ultimo per inviare le candidature ai premi EFMC 2027 (incluso EFMC-YSN PhD Prize)." data-ics-file="Scadenza-Premi-EFMC-YSN-2027.ics" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-ng-navy hover:border-ng-cyan hover:text-ng-ocean transition-colors cursor-pointer">
+              <svg class="w-3.5 h-3.5 text-ng-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+              <span>Salva (.ics)</span>
+            </button>
+
+            <span class="edit-item-controls hidden items-center gap-1">
+              <button type="button" onclick="duplicaElemento(this, '.event-row')" title="Duplica riga evento" class="px-2 py-1.5 rounded-lg text-xs font-bold bg-ng-cyanSoft text-ng-ocean hover:bg-ng-cyan hover:text-white cursor-pointer">+</button>
+              <button type="button" onclick="eliminaElemento(this, '.event-row')" title="Elimina riga evento" class="px-2 py-1.5 rounded-lg text-xs font-bold bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white cursor-pointer">✕</button>
+            </span>
+          </div>
+        </div>
+
+        <!-- Appuntamento 2 -->
+        <div class="event-row py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start sm:items-center gap-3.5">
+            <span data-editable="true" class="shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-ng-cyanSoft text-ng-ocean border border-ng-cyan/30 text-center min-w-[92px]">
+              18 Mar 2027
+            </span>
+            <div>
+              <h3 data-editable="true" class="text-sm sm:text-base font-bold text-ng-navy leading-snug">
+                Incontro Online NextGen: Dal Dottorato all'Industria Pharma
+              </h3>
+              <p data-editable="true" class="text-xs text-slate-600 mt-0.5">
+                Diretta Zoom · Q&amp;A informale con giovani R&amp;D Medicinal Chemists
+              </p>
+            </div>
+          </div>
+
+          <div class="no-print self-start sm:self-center shrink-0 flex items-center gap-1.5">
+            <button type="button" data-ics-btn="true" data-ics-title="Incontro NextGen: Dal Dottorato all'Industria Pharma" data-ics-date="20270318" data-ics-days="1" data-ics-location="Online — Link su LinkedIn NextGen Chimici Farmaceutici" data-ics-desc="Chiacchierata online organizzata da NextGen Chimici Farmaceutici sui percorsi post-PhD tra accademia e industria." data-ics-file="Incontro-NextGen-Carriere-2027.ics" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-ng-navy hover:border-ng-cyan hover:text-ng-ocean transition-colors cursor-pointer">
+              <svg class="w-3.5 h-3.5 text-ng-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+              <span>Salva (.ics)</span>
+            </button>
+
+            <span class="edit-item-controls hidden items-center gap-1">
+              <button type="button" onclick="duplicaElemento(this, '.event-row')" title="Duplica riga evento" class="px-2 py-1.5 rounded-lg text-xs font-bold bg-ng-cyanSoft text-ng-ocean hover:bg-ng-cyan hover:text-white cursor-pointer">+</button>
+              <button type="button" onclick="eliminaElemento(this, '.event-row')" title="Elimina riga evento" class="px-2 py-1.5 rounded-lg text-xs font-bold bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white cursor-pointer">✕</button>
+            </span>
+          </div>
+        </div>
+
+        <!-- Appuntamento 3 -->
+        <div class="event-row py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start sm:items-center gap-3.5">
+            <span data-editable="true" class="shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-ng-navy border border-slate-200 text-center min-w-[92px]">
+              30 Ago 2027
+            </span>
+            <div>
+              <h3 data-editable="true" class="text-sm sm:text-base font-bold text-ng-navy leading-snug">
+                EFMC Young Scientists Symposium &amp; EFMC-ASMC 2027
+              </h3>
+              <p data-editable="true" class="text-xs text-slate-600 mt-0.5">
+                Edimburgo, Regno Unito · Il punto di ritrovo europeo per i giovani chimici farmaceutici
+              </p>
+            </div>
+          </div>
+
+          <div class="no-print self-start sm:self-center shrink-0 flex items-center gap-1.5">
+            <button type="button" data-ics-btn="true" data-ics-title="EFMC Young Scientists Symposium &amp; EFMC-ASMC 2027" data-ics-date="20270830" data-ics-days="4" data-ics-location="Edimburgo, Regno Unito" data-ics-desc="Simposio europeo dedicato ai giovani ricercatori in Chimica Farmaceutica e Sintesi Organica a Edimburgo." data-ics-file="EFMC-Young-Scientists-Edimburgo-2027.ics" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-ng-navy hover:border-ng-cyan hover:text-ng-ocean transition-colors cursor-pointer">
+              <svg class="w-3.5 h-3.5 text-ng-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+              <span>Salva (.ics)</span>
+            </button>
+
+            <span class="edit-item-controls hidden items-center gap-1">
+              <button type="button" onclick="duplicaElemento(this, '.event-row')" title="Duplica riga evento" class="px-2 py-1.5 rounded-lg text-xs font-bold bg-ng-cyanSoft text-ng-ocean hover:bg-ng-cyan hover:text-white cursor-pointer">+</button>
+              <button type="button" onclick="eliminaElemento(this, '.event-row')" title="Elimina riga evento" class="px-2 py-1.5 rounded-lg text-xs font-bold bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white cursor-pointer">✕</button>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE 04: OCCASIONI PER NOI (BANDI & POSIZIONI) -->
+    <section id="occasioni" class="scroll-mt-16 bg-white rounded-2xl border border-ng-border p-6 sm:p-8 shadow-2xs">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span data-editable="true" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ng-ocean bg-ng-cyanSoft px-3 py-1 rounded-full">
+          04. Occasioni per noi · Bandi &amp; Posizioni
+        </span>
+        <span class="text-xs font-medium text-slate-500">Selezionate dalla redazione</span>
+      </div>
+
+      <h2 data-editable="true" class="text-xl sm:text-2xl font-bold text-ng-navy tracking-tight">
+        Due opportunità concrete questo mese
+      </h2>
+
+      <div id="jobs-grid" class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Scheda 1: Posizione Postdoc / Assegno in Italia -->
+        <article class="job-card print-card flex flex-col justify-between rounded-xl border border-ng-border bg-ng-bg/70 hover:bg-white hover:border-ng-cyan/60 transition-all p-5">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span data-editable="true" class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-ng-navy text-white">
+                Postdoc / Ricerca
+              </span>
+              <span data-editable="true" class="text-xs font-semibold text-slate-600">📍 Italia · Scad. 25 Gen 2027</span>
+            </div>
+            <h3 data-editable="true" class="text-base font-bold text-ng-navy leading-snug">
+              Assegno di Ricerca in Sintesi di Piccole Molecole &amp; Chemical Biology
+            </h3>
+            <p data-editable="true" class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Progetto collaborativo su inibitori covalenti reversibili e caratterizzazione biofisica in laboratorio universitario italiano.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200/80 flex items-center justify-between gap-2">
+            <a href="https://www.linkedin.com" data-edit-link="true" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-ng-ocean hover:text-ng-cyan transition-colors">
+              <span data-editable="true">Vai al bando</span>
+              <span aria-hidden="true">→</span>
+            </a>
+
+            <span class="no-print edit-item-controls hidden items-center gap-1">
+              <button type="button" onclick="duplicaElemento(this, '.job-card')" title="Duplica scheda opportunità" class="px-2 py-1 rounded-lg text-xs font-bold bg-ng-cyanSoft text-ng-ocean hover:bg-ng-cyan hover:text-white cursor-pointer">+</button>
+              <button type="button" onclick="eliminaElemento(this, '.job-card')" title="Elimina scheda opportunità" class="px-2 py-1 rounded-lg text-xs font-bold bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white cursor-pointer">✕</button>
+            </span>
+          </div>
+        </article>
+
+        <!-- Scheda 2: Travel Grant Giovani Ricercatori -->
+        <article class="job-card print-card flex flex-col justify-between rounded-xl border border-ng-border bg-ng-bg/70 hover:bg-white hover:border-ng-cyan/60 transition-all p-5">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span data-editable="true" class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-ng-ocean text-white">
+                Travel Grant
+              </span>
+              <span data-editable="true" class="text-xs font-semibold text-slate-600">🌍 Europa · Scad. 15 Gen 2027</span>
+            </div>
+            <h3 data-editable="true" class="text-base font-bold text-ng-navy leading-snug">
+              Contributi EFMC per PhD e Postdoc ai Congressi 2027
+            </h3>
+            <p data-editable="true" class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Copertura completa della quota di iscrizione per giovani ricercatori iscritti in atenei europei (inclusa l'Italia).
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200/80 flex items-center justify-between gap-2">
+            <a href="https://www.efmc.info/grants" data-edit-link="true" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-ng-ocean hover:text-ng-cyan transition-colors">
+              <span data-editable="true">Scopri come partecipare</span>
+              <span aria-hidden="true">→</span>
+            </a>
+
+            <span class="no-print edit-item-controls hidden items-center gap-1">
+              <button type="button" onclick="duplicaElemento(this, '.job-card')" title="Duplica scheda opportunità" class="px-2 py-1 rounded-lg text-xs font-bold bg-ng-cyanSoft text-ng-ocean hover:bg-ng-cyan hover:text-white cursor-pointer">+</button>
+              <button type="button" onclick="eliminaElemento(this, '.job-card')" title="Elimina scheda opportunità" class="px-2 py-1 rounded-lg text-xs font-bold bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white cursor-pointer">✕</button>
+            </span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. MICRO-FEEDBACK & CHIUSURA PERSONALE DEL TEAM NEXTGEN -->
+    <section id="proponi-contributo" aria-label="Feedback e contatti redazione" class="no-print bg-white rounded-2xl border border-ng-border p-6 sm:p-7 shadow-2xs space-y-6">
+      <!-- Barra di reazione rapida in 1 clic -->
+      <div id="feedback-prompt" class="text-center">
+        <h2 class="text-base sm:text-lg font-bold text-ng-navy">
+          Com'è andato questo numero?
+        </h2>
+        <p class="mt-1 text-xs text-slate-500">
+          Diccelo con un clic: ci aiuta a calibrare il prossimo numero di Principio Attivo.
+        </p>
+
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+          <button type="button" data-reaction="Utile" class="reaction-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-ng-bg hover:bg-ng-cyanSoft text-ng-navy hover:text-ng-ocean border border-ng-border hover:border-ng-cyan transition-all cursor-pointer">
+            👍 Utile
+          </button>
+          <button type="button" data-reaction="Troppo lungo" class="reaction-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-ng-bg hover:bg-ng-cyanSoft text-ng-navy hover:text-ng-ocean border border-ng-border hover:border-ng-cyan transition-all cursor-pointer">
+            ✂️ Troppo lungo
+          </button>
+          <button type="button" data-reaction="Vorrei più focus sui bandi" class="reaction-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-ng-bg hover:bg-ng-cyanSoft text-ng-navy hover:text-ng-ocean border border-ng-border hover:border-ng-cyan transition-all cursor-pointer">
+            🎯 Vorrei più focus sui bandi
+          </button>
+        </div>
+      </div>
+
+      <!-- Conferma dopo il voto -->
+      <div id="feedback-thanks" class="hidden text-center py-1">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ng-cyanSoft text-ng-ocean text-xs font-bold">
+          ✓ Grazie collega, feedback registrato!
+        </span>
+        <p id="feedback-chosen-label" class="mt-2 text-xs sm:text-sm text-slate-600"></p>
+      </div>
+
+      <!-- Firma calda del team + Bottone per proporre un paper o evento -->
+      <div class="pt-5 border-t border-ng-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          <p data-editable="true" class="font-bold text-ng-navy">A presto, il team di NextGen Chimici Farmaceutici</p>
+          <p data-editable="true" class="text-xs text-slate-500 mt-0.5">
+            Hai appena pubblicato un articolo con il tuo gruppo italiano o organizzi un evento? Scrivici!
+          </p>
+        </div>
+
+        <button id="propose-toggle-btn" type="button" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-ng-navy hover:bg-ng-navyLight text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+          <span>Proponi un paper o un evento</span>
+        </button>
+      </div>
+
+      <!-- Mini-modulo espandibile per segnalare un paper italiano alla redazione -->
+      <div id="propose-box" class="hidden rounded-xl bg-ng-bg border border-ng-border p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs sm:text-sm font-bold text-ng-navy">
+            Segnala uno studio del tuo gruppo italiano o un evento
+          </h3>
+          <button id="close-propose-btn" type="button" class="text-xs text-slate-500 hover:text-ng-navy cursor-pointer">
+            Chiudi ✕
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="propose-lab" type="text" placeholder="Il tuo nome e Ateneo / Ente (es. Univ. di Padova)" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs sm:text-sm focus:outline-none focus:border-ng-ocean">
+          <input id="propose-link" type="text" placeholder="DOI dell'articolo o link all'evento" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-xs sm:text-sm focus:outline-none focus:border-ng-ocean">
+        </div>
+        <div class="flex justify-end">
+          <button id="send-proposal-btn" type="button" class="px-4 py-2 rounded-lg bg-ng-ocean hover:bg-ng-cyan text-white text-xs font-semibold transition-colors cursor-pointer">
+            Invia segnalazione alla redazione
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-ng-border mt-8">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="text-center sm:text-left">
+        <p data-editable="true" class="font-bold text-ng-navy">
+          Principio Attivo · NextGen Chimici Farmaceutici
+        </p>
+        <p data-editable="true" class="mt-1">
+          Fatto da giovani chimici farmaceutici per i giovani chimici farmaceutici in Italia.
+        </p>
+      </div>
+
+      <div class="no-print flex items-center gap-3">
+        <a href="https://www.linkedin.com" data-edit-link="true" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-ng-cyanSoft text-ng-navy hover:bg-ng-navy hover:text-white font-semibold border border-ng-cyan/30 transition-colors">
+          <span data-editable="true">Seguici su LinkedIn</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT INTERATTIVO -->
+  <script>
+    // =========================================================================
+    // 0. CONFIGURAZIONE FIREBASE (PRECOMPILABILE DAL PULSANTE "CONFIGURA FIREBASE")
+    // =========================================================================
+    const FIREBASE_CONFIG = {
+      "apiKey": "AIzaSyB-kDqN2d3WoIGEQCgU5zqx3S1AjjVYZow",
+      "authDomain": "ngcf-newsletter.firebaseapp.com",
+      "databaseURL": "https://ngcf-newsletter-default-rtdb.europe-west1.firebasedatabase.app",
+      "projectId": "ngcf-newsletter"
+};
+
+    const FB_CONFIG_STORAGE_KEY = 'ng_firebase_config';
+    const FB_EMAIL_STORAGE_KEY = 'ng_firebase_last_email';
+
+    function getActiveFirebaseConfig() {
+      if (FIREBASE_CONFIG && FIREBASE_CONFIG.databaseURL && FIREBASE_CONFIG.apiKey) {
+        return { ...FIREBASE_CONFIG };
+      }
+      try {
+        const raw = localStorage.getItem(FB_CONFIG_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.databaseURL && parsed.apiKey) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return { ...FIREBASE_CONFIG };
+    }
+
+    function isFirebaseConfigured(cfg) {
+      const target = cfg || getActiveFirebaseConfig();
+      return Boolean(target && target.apiKey && target.databaseURL && target.projectId);
+    }
+
+    // =========================================================================
+    // 1. TOAST NON BLOCCANTE (NESSUN alert())
+    // =========================================================================
+    function mostraToast(messaggio) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto flex items-center gap-2 bg-ng-navy text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg border border-ng-ocean transition-all duration-300 opacity-0 translate-y-2';
+      toast.innerHTML = `
+        <span class="text-ng-cyan font-bold">✓</span>
+        <span>${messaggio}</span>
+      `;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('opacity-0', 'translate-y-2');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // =========================================================================
+    // 2. MODALITÀ MODIFICA TESTI NEL BROWSER + ESPORTAZIONE HTML PULITA
+    // =========================================================================
+    let modalitaModificaAttiva = false;
+    let elementoInModifica = null;
+    let tipoElementoInModifica = null; // 'link' oppure 'ics'
+
+    const toggleEditBtn = document.getElementById('toggle-edit-btn');
+    const toggleEditLabel = document.getElementById('toggle-edit-label');
+    const editModeBanner = document.getElementById('edit-mode-banner');
+    const saveHtmlBtn = document.getElementById('save-html-btn');
+
+    function impostaModalitaModifica(attiva) {
+      modalitaModificaAttiva = attiva;
+      document.body.classList.toggle('is-editing', attiva);
+
+      document.querySelectorAll('[data-editable="true"]').forEach((el) => {
+        if (attiva) {
+          el.setAttribute('contenteditable', 'true');
+          el.setAttribute('spellcheck', 'true');
+        } else {
+          el.removeAttribute('contenteditable');
+          el.removeAttribute('spellcheck');
+        }
+      });
+
+      if (toggleEditLabel) {
+        toggleEditLabel.textContent = attiva ? 'Fine modifica' : 'Modifica testi';
+      }
+      if (toggleEditBtn) {
+        toggleEditBtn.classList.toggle('bg-amber-400', attiva);
+        toggleEditBtn.classList.toggle('bg-ng-cyan', !attiva);
+      }
+      if (editModeBanner) {
+        editModeBanner.classList.toggle('hidden', !attiva);
+      }
+    }
+
+    toggleEditBtn?.addEventListener('click', () => {
+      impostaModalitaModifica(!modalitaModificaAttiva);
+      mostraToast(
+        modalitaModificaAttiva
+          ? 'Modalità modifica attiva: clicca sui testi, link o date per editarli.'
+          : 'Modifica completata! Ricorda di premere "Salva HTML" per scaricare il file.'
+      );
+    });
+
+    // Duplica o elimina righe evento / schede opportunità in modalità modifica
+    function duplicaElemento(btn, selettoreContenitore) {
+      const card = btn.closest(selettoreContenitore);
+      if (!card || !card.parentElement) return;
+      const clone = card.cloneNode(true);
+      card.parentElement.insertBefore(clone, card.nextSibling);
+      if (modalitaModificaAttiva) {
+        impostaModalitaModifica(true);
+      }
+      mostraToast('Elemento duplicato! Ora puoi modificarne il testo.');
+    }
+
+    function eliminaElemento(btn, selettoreContenitore) {
+      const card = btn.closest(selettoreContenitore);
+      if (!card || !card.parentElement) return;
+      if (card.parentElement.querySelectorAll(selettoreContenitore).length <= 1) {
+        mostraToast('Deve rimanere almeno un elemento in questa sezione.');
+        return;
+      }
+      card.remove();
+      mostraToast('Elemento rimosso.');
+    }
+
+    // Gestione Modale per modificare URL dei link o date/titoli dei pulsanti .ics
+    const linkIcsModal = document.getElementById('link-ics-modal');
+    const modalEditorTitle = document.getElementById('modal-editor-title');
+    const modalUrlFields = document.getElementById('modal-url-fields');
+    const modalIcsFields = document.getElementById('modal-ics-fields');
+    const modalUrlInput = document.getElementById('modal-url-input');
+    const modalIcsTitle = document.getElementById('modal-ics-title');
+    const modalIcsDate = document.getElementById('modal-ics-date');
+    const modalIcsDays = document.getElementById('modal-ics-days');
+    const modalIcsLocation = document.getElementById('modal-ics-location');
+    const modalIcsDesc = document.getElementById('modal-ics-desc');
+
+    function apriModaleLink(anchorEl) {
+      elementoInModifica = anchorEl;
+      tipoElementoInModifica = 'link';
+      if (modalEditorTitle) modalEditorTitle.textContent = 'Modifica URL del collegamento';
+      modalUrlFields?.classList.remove('hidden');
+      modalIcsFields?.classList.add('hidden');
+      if (modalUrlInput) modalUrlInput.value = anchorEl.getAttribute('href') || 'https://';
+      linkIcsModal?.classList.remove('hidden');
+    }
+
+    function apriModaleICS(btnEl) {
+      elementoInModifica = btnEl;
+      tipoElementoInModifica = 'ics';
+      if (modalEditorTitle) modalEditorTitle.textContent = 'Modifica promemoria calendario (.ics)';
+      modalUrlFields?.classList.add('hidden');
+      modalIcsFields?.classList.remove('hidden');
+
+      const rawDate = btnEl.getAttribute('data-ics-date') || '20270131';
+      const isoDate =
+        rawDate.length === 8
+          ? `${rawDate.slice(0, 4)}-${rawDate.slice(4, 6)}-${rawDate.slice(6, 8)}`
+          : '2027-01-31';
+
+      if (modalIcsTitle) modalIcsTitle.value = btnEl.getAttribute('data-ics-title') || '';
+      if (modalIcsDate) modalIcsDate.value = isoDate;
+      if (modalIcsDays) modalIcsDays.value = btnEl.getAttribute('data-ics-days') || '1';
+      if (modalIcsLocation) modalIcsLocation.value = btnEl.getAttribute('data-ics-location') || '';
+      if (modalIcsDesc) modalIcsDesc.value = btnEl.getAttribute('data-ics-desc') || '';
+      linkIcsModal?.classList.remove('hidden');
+    }
+
+    function chiudiModaleEditor() {
+      linkIcsModal?.classList.add('hidden');
+      elementoInModifica = null;
+      tipoElementoInModifica = null;
+    }
+
+    document.getElementById('close-modal-editor')?.addEventListener('click', chiudiModaleEditor);
+    document.getElementById('cancel-modal-editor')?.addEventListener('click', chiudiModaleEditor);
+
+    document.getElementById('save-modal-editor')?.addEventListener('click', () => {
+      if (!elementoInModifica) return;
+
+      if (tipoElementoInModifica === 'link' && modalUrlInput) {
+        const nuovoUrl = modalUrlInput.value.trim();
+        if (nuovoUrl) {
+          elementoInModifica.setAttribute('href', nuovoUrl);
+          mostraToast('Link aggiornato!');
+        }
+      } else if (tipoElementoInModifica === 'ics') {
+        const titolo = modalIcsTitle?.value.trim() || 'Evento NextGen';
+        const dataIso = modalIcsDate?.value || '2027-01-31';
+        const dataCompatta = dataIso.replace(/-/g, '');
+        const giorni = modalIcsDays?.value || '1';
+        const luogo = modalIcsLocation?.value.trim() || '';
+        const desc = modalIcsDesc?.value.trim() || '';
+
+        elementoInModifica.setAttribute('data-ics-title', titolo);
+        elementoInModifica.setAttribute('data-ics-date', dataCompatta);
+        elementoInModifica.setAttribute('data-ics-days', giorni);
+        elementoInModifica.setAttribute('data-ics-location', luogo);
+        elementoInModifica.setAttribute('data-ics-desc', desc);
+        mostraToast('Parametri calendario (.ics) aggiornati!');
+      }
+
+      chiudiModaleEditor();
+    });
+
+    // Intercetta click su link e pulsanti .ics in tutto il documento
+    document.addEventListener('click', (e) => {
+      const editLink = e.target.closest('a[data-edit-link="true"]');
+      if (editLink && modalitaModificaAttiva) {
+        e.preventDefault();
+        // Se si clicca sullo span interno contenteditable, consente di editare il testo;
+        // cliccando sul bordo/icona del pulsante o tenendo Alt/Ctrl apre l'editor URL
+        if (!e.target.hasAttribute('data-editable') || e.altKey || e.ctrlKey || e.metaKey) {
+          apriModaleLink(editLink);
+        } else {
+          // Offri anche un rapido pulsante contestuale se vuole cambiare URL
+          apriModaleLink(editLink);
+        }
+        return;
+      }
+
+      const icsBtn = e.target.closest('button[data-ics-btn="true"]');
+      if (icsBtn) {
+        e.preventDefault();
+        if (modalitaModificaAttiva) {
+          apriModaleICS(icsBtn);
+        } else {
+          scaricaICS({
+            titolo: icsBtn.getAttribute('data-ics-title') || 'Evento NextGen',
+            dataInizio: icsBtn.getAttribute('data-ics-date') || '20270131',
+            giorniDurata: parseInt(icsBtn.getAttribute('data-ics-days') || '1', 10),
+            descrizione: icsBtn.getAttribute('data-ics-desc') || '',
+            luogo: icsBtn.getAttribute('data-ics-location') || '',
+            nomeFile: icsBtn.getAttribute('data-ics-file') || 'promemoria-nextgen.ics'
+          });
+        }
+      }
+    });
+
+    // Salva e scarica il file HTML aggiornato e ripulito dagli stati temporanei di editing
+    saveHtmlBtn?.addEventListener('click', () => {
+      const eraInModifica = modalitaModificaAttiva;
+      if (eraInModifica) {
+        impostaModalitaModifica(false);
+      }
+      chiudiModaleEditor();
+
+      // Pulisci eventuali toast visibili prima di serializzare l'HTML
+      const toastContainer = document.getElementById('toast-container');
+      if (toastContainer) toastContainer.innerHTML = '';
+
+      const htmlCompleto = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlCompleto], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'principio_attivo_aggiornato.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      if (eraInModifica) {
+        impostaModalitaModifica(true);
+      }
+      mostraToast('File scaricato: principio_attivo_aggiornato.html');
+    });
+
+    // =========================================================================
+    // 2B. INTEGRAZIONE FIREBASE REALTIME DATABASE & AUTHENTICATION
+    // =========================================================================
+    let firebaseReady = false;
+
+    function initFirebaseSync() {
+      const cfg = getActiveFirebaseConfig();
+      if (!isFirebaseConfigured(cfg) || typeof firebase === 'undefined') {
+        return false;
+      }
+
+      try {
+        if (!firebase.apps.length) {
+          firebase.initializeApp(cfg);
+        }
+        firebaseReady = true;
+
+        const badge = document.getElementById('cloud-sync-badge');
+        const badgeText = document.getElementById('cloud-sync-text');
+        badge?.classList.remove('hidden');
+        if (badgeText) badgeText.textContent = 'Connesso a Cloud';
+
+        // Ascolta in tempo reale il nodo /newsletter
+        firebase
+          .database()
+          .ref('newsletter')
+          .on(
+            'value',
+            (snapshot) => {
+              const data = snapshot.val();
+              if (!data) {
+                if (badgeText) badgeText.textContent = 'Online · Bozza iniziale';
+                return;
+              }
+
+              // Evita di sovrascrivere mentre l'utente sta scrivendo attivamente
+              if (!modalitaModificaAttiva && data.html) {
+                const container = document.getElementById('newsletter-content');
+                if (container) {
+                  container.innerHTML = data.html;
+                  bindNewsletterInteractions();
+                }
+              }
+
+              if (data.logo && typeof data.logo === 'string') {
+                applicaLogoCustom(data.logo);
+              }
+
+              if (badgeText && data.updatedAt) {
+                badgeText.textContent = `Online · Aggiornato il ${data.updatedAt}`;
+              }
+            },
+            (error) => {
+              console.warn('Lettura Firebase /newsletter non riuscita:', error);
+              if (badgeText) badgeText.textContent = 'Cloud: controllo permessi';
+            }
+          );
+
+        return true;
+      } catch (err) {
+        console.error('Errore inizializzazione Firebase:', err);
+        mostraToast('Configurazione Firebase non valida. Controlla i parametri.');
+        return false;
+      }
+    }
+
+    // Gestione Modale "Configura Firebase"
+    const fbConfigModal = document.getElementById('firebase-config-modal');
+    const fbCfgApiKey = document.getElementById('fb-cfg-apiKey');
+    const fbCfgAuthDomain = document.getElementById('fb-cfg-authDomain');
+    const fbCfgDatabaseURL = document.getElementById('fb-cfg-databaseURL');
+    const fbCfgProjectId = document.getElementById('fb-cfg-projectId');
+
+    function apriModaleConfigFirebase() {
+      const cfg = getActiveFirebaseConfig();
+      if (fbCfgApiKey) fbCfgApiKey.value = cfg.apiKey || '';
+      if (fbCfgAuthDomain) fbCfgAuthDomain.value = cfg.authDomain || '';
+      if (fbCfgDatabaseURL) fbCfgDatabaseURL.value = cfg.databaseURL || '';
+      if (fbCfgProjectId) fbCfgProjectId.value = cfg.projectId || '';
+      fbConfigModal?.classList.remove('hidden');
+    }
+
+    function chiudiModaleConfigFirebase() {
+      fbConfigModal?.classList.add('hidden');
+    }
+
+    function leggiCampiConfigFirebase() {
+      return {
+        apiKey: (fbCfgApiKey?.value || '').trim(),
+        authDomain: (fbCfgAuthDomain?.value || '').trim(),
+        databaseURL: (fbCfgDatabaseURL?.value || '').trim().replace(/\/$/, ''),
+        projectId: (fbCfgProjectId?.value || '').trim()
+      };
+    }
+
+    document.getElementById('open-fb-config-btn')?.addEventListener('click', apriModaleConfigFirebase);
+    document.getElementById('close-fb-config-modal')?.addEventListener('click', chiudiModaleConfigFirebase);
+
+    document.getElementById('save-fb-config-local-btn')?.addEventListener('click', () => {
+      const nuovoCfg = leggiCampiConfigFirebase();
+      if (!nuovoCfg.apiKey || !nuovoCfg.databaseURL || !nuovoCfg.projectId) {
+        mostraToast('Compila almeno apiKey, databaseURL e projectId.');
+        return;
+      }
+      try {
+        localStorage.setItem(FB_CONFIG_STORAGE_KEY, JSON.stringify(nuovoCfg));
+      } catch (e) {}
+      chiudiModaleConfigFirebase();
+      if (initFirebaseSync()) {
+        mostraToast('Configurazione Firebase salvata! Ora puoi pubblicare su Cloud.');
+      }
+    });
+
+    document.getElementById('export-configured-html-btn')?.addEventListener('click', () => {
+      const nuovoCfg = leggiCampiConfigFirebase();
+      if (!nuovoCfg.apiKey || !nuovoCfg.databaseURL || !nuovoCfg.projectId) {
+        mostraToast('Inserisci apiKey, authDomain, databaseURL e projectId prima di esportare.');
+        return;
+      }
+
+      try {
+        localStorage.setItem(FB_CONFIG_STORAGE_KEY, JSON.stringify(nuovoCfg));
+      } catch (e) {}
+
+      const eraInModifica = modalitaModificaAttiva;
+      if (eraInModifica) impostaModalitaModifica(false);
+      chiudiModaleEditor();
+      chiudiModaleConfigFirebase();
+      chiudiModalePubblicaFirebase();
+
+      const toastContainer = document.getElementById('toast-container');
+      if (toastContainer) toastContainer.innerHTML = '';
+
+      let sorgenteHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const bloccoConfig = `const FIREBASE_CONFIG = ${JSON.stringify(nuovoCfg, null, 6)};`;
+      sorgenteHtml = sorgenteHtml.replace(/const FIREBASE_CONFIG = \{[\s\S]*?\};/, bloccoConfig);
+
+      const blob = new Blob([sorgenteHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      if (eraInModifica) impostaModalitaModifica(true);
+      initFirebaseSync();
+      mostraToast('Scaricato index.html già configurato per il team!');
+    });
+
+    // Gestione Modale "Pubblica su Cloud"
+    const fbPublishModal = document.getElementById('firebase-publish-modal');
+    const fbPublishForm = document.getElementById('firebase-publish-form');
+    const fbPubEmail = document.getElementById('fb-pub-email');
+    const fbPubPassword = document.getElementById('fb-pub-password');
+    const fbPublishError = document.getElementById('fb-publish-error');
+    const confirmFbPublishBtn = document.getElementById('confirm-fb-publish-btn');
+
+    function apriModalePubblicaFirebase() {
+      if (!isFirebaseConfigured()) {
+        mostraToast('Configura prima le chiavi Firebase del progetto.');
+        apriModaleConfigFirebase();
+        return;
+      }
+      if (!firebaseReady) {
+        initFirebaseSync();
+      }
+      fbPublishError?.classList.add('hidden');
+      try {
+        const savedEmail = localStorage.getItem(FB_EMAIL_STORAGE_KEY);
+        if (savedEmail && fbPubEmail && !fbPubEmail.value) {
+          fbPubEmail.value = savedEmail;
+        }
+      } catch (e) {}
+      fbPublishModal?.classList.remove('hidden');
+    }
+
+    function chiudiModalePubblicaFirebase() {
+      fbPublishModal?.classList.add('hidden');
+    }
+
+    document.getElementById('publish-cloud-btn')?.addEventListener('click', apriModalePubblicaFirebase);
+    document.getElementById('close-fb-publish-modal')?.addEventListener('click', chiudiModalePubblicaFirebase);
+    document.getElementById('cancel-fb-publish-modal')?.addEventListener('click', chiudiModalePubblicaFirebase);
+
+    fbPublishForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = (fbPubEmail?.value || '').trim();
+      const password = fbPubPassword?.value || '';
+
+      if (!email || !password) return;
+
+      fbPublishError?.classList.add('hidden');
+      if (confirmFbPublishBtn) {
+        confirmFbPublishBtn.disabled = true;
+        confirmFbPublishBtn.textContent = 'Pubblicazione in corso...';
+      }
+
+      try {
+        await firebase.auth().signInWithEmailAndPassword(email, password);
+        try {
+          localStorage.setItem(FB_EMAIL_STORAGE_KEY, email);
+        } catch (err) {}
+
+        // Disattiva momentaneamente i bordi di editing per estrarre un HTML pulito
+        const eraInModifica = modalitaModificaAttiva;
+        if (eraInModifica) {
+          impostaModalitaModifica(false);
+        }
+
+        const contentEl = document.getElementById('newsletter-content');
+        const cleanHtml = contentEl ? contentEl.innerHTML : '';
+
+        const logoImg = document.getElementById('custom-logo-img');
+        const customLogoDataUrl =
+          logoImg && !logoImg.classList.contains('hidden') && logoImg.src ? logoImg.src : '';
+
+        const ora = new Date();
+        const dataItaliana = ora.toLocaleString('it-IT', {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+
+        await firebase.database().ref('newsletter').set({
+          html: cleanHtml,
+          logo: customLogoDataUrl,
+          updatedAt: dataItaliana,
+          author: email
+        });
+
+        if (fbPubPassword) fbPubPassword.value = '';
+        chiudiModalePubblicaFirebase();
+        mostraToast(`Pubblicato online con successo da ${email}!`);
+      } catch (err) {
+        console.error('Errore pubblicazione Firebase:', err);
+        let msg = 'Errore durante la pubblicazione. Riprova.';
+        if (err && (err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential' || err.code === 'auth/user-not-found')) {
+          msg = 'Email o password non corrette. Verifica le credenziali in Firebase Authentication.';
+        } else if (err && (err.code === 'PERMISSION_DENIED' || String(err.message).includes('PERMISSION_DENIED'))) {
+          msg = 'Permesso negato dal database: controlla le Regole di Firebase Realtime Database.';
+        } else if (err && err.message) {
+          msg = err.message;
+        }
+        if (fbPublishError) {
+          fbPublishError.textContent = msg;
+          fbPublishError.classList.remove('hidden');
+        }
+      } finally {
+        if (confirmFbPublishBtn) {
+          confirmFbPublishBtn.disabled = false;
+          confirmFbPublishBtn.textContent = 'Autentica e Pubblica';
+        }
+      }
+    });
+
+    // =========================================================================
+    // 3. CARICAMENTO FILE LOGO LOCALE (FileReader Base64 + localStorage)
+    // =========================================================================
+    const STORAGE_LOGO_KEY = 'nextgen_principio_attivo_logo_v1';
+    const localLogoInput = document.getElementById('local-logo-input');
+    const customLogoImg = document.getElementById('custom-logo-img');
+    const inlineNgLogo = document.getElementById('inline-ng-logo');
+    const resetLogoBtn = document.getElementById('reset-logo-btn');
+
+    function applicaLogoCustom(dataUrl) {
+      if (!dataUrl || !customLogoImg || !inlineNgLogo) return;
+      customLogoImg.src = dataUrl;
+      customLogoImg.classList.remove('hidden');
+      inlineNgLogo.classList.add('hidden');
+      resetLogoBtn?.classList.remove('hidden');
+    }
+
+    function ripristinaLogoSvg() {
+      if (!customLogoImg || !inlineNgLogo) return;
+      customLogoImg.src = '';
+      customLogoImg.classList.add('hidden');
+      inlineNgLogo.classList.remove('hidden');
+      resetLogoBtn?.classList.add('hidden');
+      if (localLogoInput) localLogoInput.value = '';
+      try {
+        localStorage.removeItem(STORAGE_LOGO_KEY);
+      } catch (e) {}
+    }
+
+    // Ripristina eventuale file PNG caricato in precedenza
+    try {
+      const savedLogo = localStorage.getItem(STORAGE_LOGO_KEY);
+      if (savedLogo) {
+        applicaLogoCustom(savedLogo);
+      }
+    } catch (e) {}
+
+    localLogoInput?.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (event) {
+        const base64Data = event.target?.result;
+        if (typeof base64Data === 'string') {
+          applicaLogoCustom(base64Data);
+          try {
+            localStorage.setItem(STORAGE_LOGO_KEY, base64Data);
+          } catch (err) {
+            // Ignora limite storage su file molto pesanti
+          }
+          mostraToast(`Logo "${file.name}" applicato alla testata!`);
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    resetLogoBtn?.addEventListener('click', () => {
+      ripristinaLogoSvg();
+      mostraToast('Ripristinato il logo vettoriale NextGen.');
+    });
+
+    // =========================================================================
+    // 3. GENERATORE FILE CALENDARIO .ICS IN ITALIANO
+    // =========================================================================
+    function scaricaICS({ titolo, dataInizio, giorniDurata = 1, descrizione, luogo, nomeFile }) {
+      try {
+        const anno = parseInt(dataInizio.slice(0, 4), 10);
+        const mese = parseInt(dataInizio.slice(4, 6), 10) - 1;
+        const giorno = parseInt(dataInizio.slice(6, 8), 10);
+
+        const dataFineObj = new Date(Date.UTC(anno, mese, giorno + giorniDurata));
+        const dataFine = dataFineObj.toISOString().slice(0, 10).replace(/-/g, '');
+        const dtStamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+        const uid = `${dataInizio}-${Math.random().toString(36).substring(2, 8)}@nextgenchimicifarmaceutici.it`;
+
+        const escapeICS = (testo) =>
+          String(testo)
+            .replace(/\\/g, '\\\\')
+            .replace(/;/g, '\\;')
+            .replace(/,/g, '\\,')
+            .replace(/\n/g, '\\n');
+
+        const contenutoICS = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//NextGen Chimici Farmaceutici//Principio Attivo 01//IT',
+          'CALSCALE:GREGORIAN',
+          'METHOD:PUBLISH',
+          'BEGIN:VEVENT',
+          `UID:${uid}`,
+          `DTSTAMP:${dtStamp}`,
+          `DTSTART;VALUE=DATE:${dataInizio}`,
+          `DTEND;VALUE=DATE:${dataFine}`,
+          `SUMMARY:${escapeICS(titolo)}`,
+          `DESCRIPTION:${escapeICS(descrizione)}`,
+          `LOCATION:${escapeICS(luogo)}`,
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+
+        const blob = new Blob([contenutoICS], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = nomeFile || 'promemoria-nextgen.ics';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+
+        mostraToast(`Promemoria scaricato: ${nomeFile}`);
+      } catch (err) {
+        console.error('Errore generazione file .ics:', err);
+        mostraToast('Impossibile generare il file calendario in questo browser.');
+      }
+    }
+
+    // =========================================================================
+    // 4. EVIDENZIAZIONE SEZIONE ATTIVA NELLA BARRA DI NAVIGAZIONE
+    // =========================================================================
+    const sezioni = ['in-breve', 'focus-ricerca', 'dove-ci-vediamo', 'occasioni'];
+    const navLinks = document.querySelectorAll('#jump-nav .nav-pill');
+
+    function aggiornaNavigazioneAttiva() {
+      const posizioneScroll = window.scrollY + 135;
+      let sezioneCorrente = sezioni[0];
+
+      for (const id of sezioni) {
+        const elemento = document.getElementById(id);
+        if (elemento && elemento.offsetTop <= posizioneScroll) {
+          sezioneCorrente = id;
+        }
+      }
+
+      navLinks.forEach((link) => {
+        const targetId = link.getAttribute('href')?.replace('#', '');
+        link.classList.toggle('active', targetId === sezioneCorrente);
+      });
+    }
+
+    window.addEventListener('scroll', aggiornaNavigazioneAttiva, { passive: true });
+    aggiornaNavigazioneAttiva();
+
+    // =========================================================================
+    // 5. MICRO-FEEDBACK & SEGNALAZIONE STUDIO ITALIANO
+    // =========================================================================
+    // 5. MICRO-FEEDBACK & SEGNALAZIONE STUDIO ITALIANO (RILEGABILE DOPO SYNC CLOUD)
+    // =========================================================================
+    function bindNewsletterInteractions() {
+      document.querySelectorAll('.reaction-btn').forEach((btn) => {
+        btn.onclick = () => {
+          const scelta = btn.getAttribute('data-reaction');
+          const promptBox = document.getElementById('feedback-prompt');
+          const thanksBox = document.getElementById('feedback-thanks');
+          const label = document.getElementById('feedback-chosen-label');
+
+          if (label) {
+            label.textContent = `Hai votato "${scelta}". Grazie per aiutarci a far crescere Principio Attivo!`;
+          }
+
+          promptBox?.classList.add('hidden');
+          thanksBox?.classList.remove('hidden');
+          mostraToast('Voto registrato!');
+        };
+      });
+
+      const proposeBox = document.getElementById('propose-box');
+      const proposeToggle = document.getElementById('propose-toggle-btn');
+      const closePropose = document.getElementById('close-propose-btn');
+      const sendProposal = document.getElementById('send-proposal-btn');
+
+      if (proposeToggle) {
+        proposeToggle.onclick = () => proposeBox?.classList.toggle('hidden');
+      }
+      if (closePropose) {
+        closePropose.onclick = () => proposeBox?.classList.add('hidden');
+      }
+      if (sendProposal) {
+        sendProposal.onclick = () => {
+          const labEl = document.getElementById('propose-lab');
+          const linkEl = document.getElementById('propose-link');
+          const lab = labEl?.value.trim();
+          const link = linkEl?.value.trim();
+
+          if (!lab && !link) {
+            mostraToast('Inserisci almeno il nome del gruppo o il DOI dello studio.');
+            return;
+          }
+
+          if (labEl) labEl.value = '';
+          if (linkEl) linkEl.value = '';
+          proposeBox?.classList.add('hidden');
+          mostraToast('Grazie collega! Segnalazione ricevuta dal team NextGen.');
+        };
+      }
+    }
+
+    bindNewsletterInteractions();
+    initFirebaseSync();
+  </script>
+
+</body></html>
