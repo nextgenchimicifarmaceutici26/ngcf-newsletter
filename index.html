@@ -290,15 +290,15 @@
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <div class="flex items-center gap-2">
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-          <h3 id="fb-publish-title" class="text-base font-extrabold text-ng-navy">Pubblica aggiornamento su Cloud</h3>
+          <h3 id="fb-publish-title" class="text-base font-extrabold text-ng-navy">Accesso area redazione</h3>
         </div>
         <button id="close-fb-publish-modal" type="button" aria-label="Chiudi"
                 class="text-slate-400 hover:text-ng-navy text-sm font-bold px-2 py-1 rounded-lg cursor-pointer">✕</button>
       </div>
 
-      <p class="text-xs text-slate-600 leading-relaxed">
-        Inserisci le tue credenziali redazionali <strong>NextGen</strong>
-        per pubblicare subito le modifiche online per tutto il team e i lettori.
+        <p class="text-xs text-slate-600 leading-relaxed">
+        Inserisci le tue credenziali redazionali <strong>NextGen</strong>.
+        Dopo l'accesso, la barra degli strumenti editoriali comparirà in alto.
       </p>
 
       <form id="firebase-publish-form" class="space-y-3">
@@ -320,7 +320,7 @@
                   class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">Annulla</button>
           <button id="confirm-fb-publish-btn" type="submit"
                   class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-xs cursor-pointer">
-            <span>Autentica e Pubblica</span>
+            <span>Accedi</span>
           </button>
         </div>
       </form>
@@ -340,7 +340,7 @@
         </span>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
+      <div id="editor-toolbar" class="hidden items-center gap-2">
         <button id="toggle-edit-btn" type="button"
                 class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-ng-cyan hover:bg-ng-ocean text-ng-navy hover:text-white font-bold transition-colors cursor-pointer shadow-xs"
                 title="Attiva la modifica diretta di titoli, paragrafi, link e date">
@@ -359,28 +359,6 @@
                   d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
           </svg>
           <span>Pubblica su Cloud</span>
-        </button>
-
-        <button id="open-fb-config-btn" type="button"
-                class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-amber-200 font-semibold transition-colors cursor-pointer"
-                title="Inserisci le chiavi Firebase del team e scarica index.html pronto">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-          </svg>
-          <span>Configura Firebase</span>
-        </button>
-
-        <button id="save-html-btn" type="button"
-                class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold transition-colors cursor-pointer"
-                title="Scarica una copia locale del file HTML aggiornato">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-          </svg>
-          <span>Salva HTML</span>
         </button>
 
         <label for="local-logo-input"
@@ -407,6 +385,11 @@
                   d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
           </svg>
           <span>PDF</span>
+        </button>
+        <button id="logout-btn" type="button"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-rose-200 font-semibold transition-colors cursor-pointer"
+                title="Esci dalla modalità redazione">
+          <span>Esci</span>
         </button>
       </div>
     </div>
@@ -897,10 +880,12 @@
         <p data-editable="true" class="mt-1">
           Fatto da giovani chimici farmaceutici per i giovani chimici farmaceutici in Italia.
         </p>
-        <p class="mt-2">
+               <p class="mt-2">
           <a href="archivio.html" class="text-ng-ocean hover:underline font-semibold">Archivio numeri</a>
           ·
           <a href="feed.xml" class="text-ng-ocean hover:underline font-semibold">RSS</a>
+          ·
+          <a href="#" id="editor-login-link" class="text-slate-400 hover:text-ng-ocean">Area redazione</a>
         </p>
       </div>
       <div class="no-print flex items-center gap-3">
@@ -1244,7 +1229,34 @@
 
     try {
       if (!firebase.apps.length) firebase.initializeApp(cfg);
-      firebaseReady = true;
+            firebaseReady = true;
+
+      // NEW: mostra/nascondi la barra redazione in base allo stato di autenticazione
+      let _redazioneHandled = false;
+      firebase.auth().onAuthStateChanged((user) => {
+        const toolbar = document.getElementById('editor-toolbar');
+        const loginLink = document.getElementById('editor-login-link');
+        if (toolbar) {
+          if (user) {
+            toolbar.classList.remove('hidden');
+            toolbar.classList.add('flex', 'flex-wrap');
+            loginLink?.classList.add('hidden');
+          } else {
+            toolbar.classList.add('hidden');
+            toolbar.classList.remove('flex', 'flex-wrap');
+            loginLink?.classList.remove('hidden');
+            if (modalitaModificaAttiva) impostaModalitaModifica(false);
+          }
+        }
+        // Auto-apertura modale login se URL contiene ?redazione=1
+        if (!_redazioneHandled) {
+          _redazioneHandled = true;
+          const params = new URLSearchParams(location.search);
+          if (params.get('redazione') === '1' && !user) {
+            apriModalePubblicaFirebase();
+          }
+        }
+      });
 
       const badge = document.getElementById('cloud-sync-badge');
       const badgeText = document.getElementById('cloud-sync-text');
@@ -1350,7 +1362,42 @@
     initFirebaseSync();
     mostraToast('Scaricato index.html configurato.');
   });
+  // NEW: funzione di pubblicazione riusabile
+  async function pubblicaContenuto() {
+    const user = firebase.auth().currentUser;
+    if (!user) throw new Error('Utente non autenticato');
 
+    const eraEdit = modalitaModificaAttiva;
+    if (eraEdit) impostaModalitaModifica(false);
+
+    const contentEl = document.getElementById('newsletter-content');
+    const cleanHtml = contentEl ? contentEl.innerHTML : '';
+    const logoImg = document.getElementById('custom-logo-img');
+    const customLogoDataUrl = (logoImg && !logoImg.classList.contains('hidden') && logoImg.src)
+      ? logoImg.src : '';
+
+    const now = new Date();
+    const ts = now.getTime();
+    const dataItaliana = now.toLocaleString('it-IT', {
+      day: '2-digit', month: '2-digit', year: 'numeric',
+      hour: '2-digit', minute: '2-digit'
+    });
+
+    const payload = {
+      html: cleanHtml,
+      logo: customLogoDataUrl,
+      updatedAt: dataItaliana,
+      author: user.email
+    };
+
+    await firebase.database().ref('newsletter').set(payload);
+    await firebase.database().ref('newsletter_history/' + ts).set(payload);
+
+    return user.email;
+  }
+
+  // Modale pubblica (ora: login redazione)
+  const fbPublishModal = document.getElementById('firebase-publish-modal');
   // Modale pubblica
   const fbPublishModal = document.getElementById('firebase-publish-modal');
   const fbPublishForm = document.getElementById('firebase-publish-form');
@@ -1375,12 +1422,55 @@
   }
   function chiudiModalePubblicaFirebase() { fbPublishModal?.classList.add('hidden'); }
 
-  document.getElementById('publish-cloud-btn')?.addEventListener('click', apriModalePubblicaFirebase);
+    document.getElementById('publish-cloud-btn')?.addEventListener('click', async () => {
+    if (!isFirebaseConfigured()) {
+      mostraToast('Firebase non configurato.');
+      return;
+    }
+    if (!firebaseReady) initFirebaseSync();
+
+    if (!firebase.auth().currentUser) {
+      apriModalePubblicaFirebase();
+      return;
+    }
+
+    try {
+      const email = await pubblicaContenuto();
+      mostraToast(`Pubblicato da ${email}!`);
+    } catch (err) {
+      console.error('Publish error:', err);
+      mostraToast('Errore pubblicazione: ' + (err.message || 'riprova'));
+    }
+  });
+
+  // NEW: link "Area redazione" nel footer
+  document.getElementById('editor-login-link')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (firebase.auth().currentUser) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    apriModalePubblicaFirebase();
+  });
+
+  // NEW: pulsante "Esci"
+  document.getElementById('logout-btn')?.addEventListener('click', async () => {
+    if (modalitaModificaAttiva) {
+      if (!window.confirm('Sei in modalità modifica con cambiamenti non pubblicati. Uscire comunque?')) return;
+    }
+    try {
+      await firebase.auth().signOut();
+      mostraToast('Disconnesso dall\'area redazione.');
+    } catch (err) {
+      console.error('Logout error:', err);
+      mostraToast('Errore durante il logout.');
+    }
+  });
   document.getElementById('close-fb-publish-modal')?.addEventListener('click', chiudiModalePubblicaFirebase);
   document.getElementById('cancel-fb-publish-modal')?.addEventListener('click', chiudiModalePubblicaFirebase);
   setupModalA11y(fbPublishModal, chiudiModalePubblicaFirebase);
 
-  fbPublishForm?.addEventListener('submit', async (e) => {
+    fbPublishForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const email = (fbPubEmail?.value || '').trim();
     const password = fbPubPassword?.value || '';
@@ -1389,51 +1479,21 @@
     fbPublishError?.classList.add('hidden');
     if (confirmFbPublishBtn) {
       confirmFbPublishBtn.disabled = true;
-      confirmFbPublishBtn.textContent = 'Pubblicazione in corso...';
+      confirmFbPublishBtn.textContent = 'Accesso...';
     }
 
     try {
       await firebase.auth().signInWithEmailAndPassword(email, password);
       try { localStorage.setItem(FB_EMAIL_STORAGE_KEY, email); } catch (e) {}
-
-      const eraEdit = modalitaModificaAttiva;
-      if (eraEdit) impostaModalitaModifica(false);
-
-      const contentEl = document.getElementById('newsletter-content');
-      const cleanHtml = contentEl ? contentEl.innerHTML : '';
-      const logoImg = document.getElementById('custom-logo-img');
-      const customLogoDataUrl = (logoImg && !logoImg.classList.contains('hidden') && logoImg.src)
-        ? logoImg.src : '';
-
-      const now = new Date();
-      const ts = now.getTime();
-      const dataItaliana = now.toLocaleString('it-IT', {
-        day: '2-digit', month: '2-digit', year: 'numeric',
-        hour: '2-digit', minute: '2-digit'
-      });
-
-      const payload = {
-        html: cleanHtml,
-        logo: customLogoDataUrl,
-        updatedAt: dataItaliana,
-        author: email
-      };
-
-      // 1) pubblica su /newsletter
-      await firebase.database().ref('newsletter').set(payload);
-      // 2) snapshot storico per rollback
-      await firebase.database().ref('newsletter_history/' + ts).set(payload);
-
       if (fbPubPassword) fbPubPassword.value = '';
       chiudiModalePubblicaFirebase();
-      mostraToast(`Pubblicato da ${email}!`);
+      mostraToast(`Accesso effettuato come ${email}`);
+      // La barra apparirà automaticamente via onAuthStateChanged
     } catch (err) {
-      console.error('Publish error:', err);
-      let msg = 'Errore durante la pubblicazione.';
+      console.error('Login error:', err);
+      let msg = 'Errore durante l\'accesso.';
       if (err && (err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential' || err.code === 'auth/user-not-found')) {
         msg = 'Email o password non corrette.';
-      } else if (err && (err.code === 'PERMISSION_DENIED' || String(err.message).includes('PERMISSION_DENIED'))) {
-        msg = 'Permesso negato: controlla le regole del database Firebase.';
       } else if (err && err.message) {
         msg = err.message;
       }
@@ -1444,7 +1504,7 @@
     } finally {
       if (confirmFbPublishBtn) {
         confirmFbPublishBtn.disabled = false;
-        confirmFbPublishBtn.textContent = 'Autentica e Pubblica';
+        confirmFbPublishBtn.textContent = 'Accedi';
       }
     }
   });
