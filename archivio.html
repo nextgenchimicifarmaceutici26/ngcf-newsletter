@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Archivio — Principio Attivo · NextGen Chimici Farmaceutici</title>
+  <meta name="description" content="Tutti i numeri di Principio Attivo, la newsletter NextGen Chimici Farmaceutici.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: {
+        ng: { navy:'#122c44', ocean:'#1f7a96', cyan:'#32a8b8', cyanSoft:'#eaf7f9', bg:'#f4f7f9', border:'#dce5ec' }
+      }, fontFamily: {
+        display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif']
+      }}}
+    };
+  </script>
+</head>
+<body class="bg-ng-bg text-ng-navy font-sans antialiased">
+
+  <header class="bg-white border-b border-ng-border">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-6">
+      <a href="index.html" class="text-ng-ocean text-xs font-semibold hover:underline">← Torna all'ultimo numero</a>
+      <h1 class="mt-3 text-2xl sm:text-3xl font-extrabold text-ng-navy" style="font-family:'Plus Jakarta Sans',sans-serif">
+        Archivio · Principio Attivo
+      </h1>
+      <p class="mt-1 text-sm text-slate-600">
+        Tutti i numeri della newsletter NextGen Chimici Farmaceutici.
+      </p>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-8">
+    <ul class="space-y-4">
+
+      <!-- Esempio: duplica questo <li> per ogni nuovo numero -->
+      <li>
+        <a href="index.html" class="block bg-white rounded-2xl border border-ng-border p-5 hover:border-ng-cyan hover:shadow-md transition-all">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-ng-ocean bg-ng-cyanSoft px-2 py-0.5 rounded-full">
+                N. 01
+              </span>
+              <h2 class="mt-2 text-lg font-bold text-ng-navy" style="font-family:'Plus Jakarta Sans',sans-serif">
+                Dicembre 2026 — PROTAC di chinasi, agenda 2027, bandi
+              </h2>
+              <p class="mt-1 text-sm text-slate-600">
+                Il primo numero di Principio Attivo. Focus su uno studio italiano di medicinal chemistry, tre appuntamenti da segnare e due opportunità per giovani ricercatori.
+              </p>
+            </div>
+            <span class="text-ng-cyan text-2xl shrink-0" aria-hidden="true">→</span>
+          </div>
+        </a>
+      </li>
+
+    </ul>
+
+    <p class="mt-10 text-xs text-slate-500 text-center">
+      Vuoi ricevere i prossimi numeri? Segui la pagina
+      <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="text-ng-ocean font-semibold hover:underline">LinkedIn di NextGen</a>.
+    </p>
+  </main>
+
+  <footer class="bg-white border-t border-ng-border mt-8">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-6 text-xs text-slate-500 text-center">
+      Principio Attivo · NextGen Chimici Farmaceutici
+    </div>
+  </footer>
+
+</body>
+</html>

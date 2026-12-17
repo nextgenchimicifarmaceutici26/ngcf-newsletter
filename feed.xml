@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Principio Attivo — NextGen Chimici Farmaceutici</title>
+    <link>https://nextgenchimicifarmaceutici26.github.io/ngcf-newsletter/</link>
+    <description>La newsletter mensile di NextGen Chimici Farmaceutici. Da colleghi a colleghi, solo ciò che conta davvero nella chimica farmaceutica italiana ed europea.</description>
+    <language>it</language>
+    <atom:link href="https://nextgenchimicifarmaceutici26.github.io/ngcf-newsletter/feed.xml" rel="self" type="application/rss+xml"/>
+    <lastBuildDate>Mon, 01 Dec 2026 08:00:00 +0100</lastBuildDate>
+
+    <item>
+      <title>Principio Attivo — N. 01 · Dicembre 2026</title>
+      <link>https://nextgenchimicifarmaceutici26.github.io/ngcf-newsletter/</link>
+      <guid isPermaLink="true">https://nextgenchimicifarmaceutici26.github.io/ngcf-newsletter/</guid>
+      <pubDate>Mon, 01 Dec 2026 08:00:00 +0100</pubDate>
+      <description><![CDATA[
+        In questo numero: focus su PROTAC di chinasi di un gruppo italiano, agenda 2027 con 3 appuntamenti (EFMC PhD Prize, incontro NextGen carriere, EFMC Young Scientists Symposium) e due bandi selezionati per giovani ricercatori.
+      ]]></description>
+    </item>
+  </channel>
+</rss>
