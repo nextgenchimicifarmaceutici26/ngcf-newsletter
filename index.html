@@ -147,6 +147,63 @@
         page-break-inside: avoid;
       }
     }
+/* ═══════════════════════════════════════════════════════════
+   MOBILE READABILITY — aggiunto 2026-12
+   ═══════════════════════════════════════════════════════════ */
+@media (max-width: 639px) {
+  /* Base 15px invece di 14px */
+  body { font-size: 15px; line-height: 1.6; }
+  .text-sm  { font-size: 0.9375rem !important; }
+  .text-xs  { font-size: 0.8125rem !important; }
+  .text-\[11px\] { font-size: 12px !important; }
+
+  /* Headline: meno "compresse" */
+  h1 { line-height: 1.12; letter-spacing: -0.02em; }
+  h2 { line-height: 1.28; }
+  h3 { line-height: 1.35; }
+
+  /* Card: padding 20px invece di 24px → più spazio per il testo */
+  .rounded-2xl.p-6, .rounded-2xl.p-7, .rounded-2xl.p-8 { padding: 1.25rem; }
+
+  /* Touch target min 44px */
+  button, a[role="button"], a.nav-pill {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  a.nav-pill { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+
+  /* Toast: centrato e a tutta larghezza */
+  #toast-container {
+    left: 1rem; right: 1rem; bottom: 1rem;
+    align-items: center;
+  }
+  #toast-container > div { max-width: 100%; }
+
+  /* Pulsante "Proponi un paper" a tutta larghezza */
+  #propose-toggle-btn { width: 100%; }
+
+  /* Bottoni feedback: impilati */
+  #feedback-prompt .reaction-btn { flex: 1 1 auto; min-width: 8.5rem; }
+
+  /* Event row: date badge non schiacciata */
+  .event-row > div:first-child { gap: 0.875rem; }
+}
+
+/* Nav orizzontale: hint scroll con gradient a destra */
+@media (max-width: 767px) {
+  #jump-nav { scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+  #jump-nav > li { scroll-snap-align: start; }
+  nav[aria-label="Indice del numero"] { position: relative; }
+  nav[aria-label="Indice del numero"]::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 2.5rem;
+    background: linear-gradient(to left, #ffffff 30%, transparent);
+    pointer-events: none;
+  }
+}
   </style>
 
 <style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, system-ui, -apple-system, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.sticky{position:sticky}.inset-0{inset:0px}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.top-0{top:0px}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mt-1{margin-top:0.25rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mt-0\.5{margin-top:0.125rem}.mt-1\.5{margin-top:0.375rem}.mt-2{margin-top:0.5rem}.mt-2\.5{margin-top:0.625rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:0.375rem}.h-2{height:0.5rem}.h-2\.5{height:0.625rem}.h-20{height:5rem}.h-3\.5{height:0.875rem}.h-full{height:100%}.max-h-\[92vh\]{max-height:92vh}.w-1\.5{width:0.375rem}.w-2{width:0.5rem}.w-2\.5{width:0.625rem}.w-20{width:5rem}.w-3\.5{width:0.875rem}.w-full{width:100%}.min-w-\[92px\]{min-width:92px}.max-w-3xl{max-width:48rem}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.shrink-0{flex-shrink:0}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-pointer{cursor:pointer}.scroll-mt-16{scroll-margin-top:4rem}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-2\.5{gap:0.625rem}.gap-3\.5{gap:0.875rem}.gap-x-3{column-gap:0.75rem}.gap-y-1{row-gap:0.25rem}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-ng-border > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(220 229 236 / var(--tw-divide-opacity, 1))}.self-start{align-self:flex-start}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.scroll-smooth{scroll-behavior:smooth}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-md{border-radius:0.375rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-l-4{border-left-width:4px}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36 / var(--tw-border-opacity, 1))}.border-emerald-400\/30{border-color:rgb(52 211 153 / 0.3)}.border-ng-border{--tw-border-opacity:1;border-color:rgb(220 229 236 / var(--tw-border-opacity, 1))}.border-ng-cyan\/40{border-color:rgb(50 168 184 / 0.4)}.border-ng-navyLight{--tw-border-opacity:1;border-color:rgb(27 62 94 / var(--tw-border-opacity, 1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-transparent{border-color:transparent}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-ng-cyan{--tw-border-opacity:1;border-color:rgb(50 168 184 / var(--tw-border-opacity, 1))}.border-ng-cyan\/30{border-color:rgb(50 168 184 / 0.3)}.border-ng-cyan\/35{border-color:rgb(50 168 184 / 0.35)}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/80{border-color:rgb(226 232 240 / 0.8)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-500\/20{background-color:rgb(16 185 129 / 0.2)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-ng-bg{--tw-bg-opacity:1;background-color:rgb(244 247 249 / var(--tw-bg-opacity, 1))}.bg-ng-cyan{--tw-bg-opacity:1;background-color:rgb(50 168 184 / var(--tw-bg-opacity, 1))}.bg-ng-cyanSoft{--tw-bg-opacity:1;background-color:rgb(234 247 249 / var(--tw-bg-opacity, 1))}.bg-ng-navy{--tw-bg-opacity:1;background-color:rgb(18 44 68 / var(--tw-bg-opacity, 1))}.bg-ng-ocean{--tw-bg-opacity:1;background-color:rgb(31 122 150 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-900\/50{background-color:rgb(15 23 42 / 0.5)}.bg-slate-900\/55{background-color:rgb(15 23 42 / 0.55)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-ng-bg\/70{background-color:rgb(244 247 249 / 0.7)}.bg-ng-cyanSoft\/65{background-color:rgb(234 247 249 / 0.65)}.fill-current{fill:currentColor}.object-contain{object-fit:contain}.p-1\.5{padding:0.375rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-5{padding:1.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-7{padding-top:1.75rem;padding-bottom:1.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-3{padding-bottom:0.75rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.pt-4{padding-top:1rem}.pt-5{padding-top:1.25rem}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-widest{letter-spacing:0.1em}.tracking-wider{letter-spacing:0.05em}.text-\[\#0A66C2\]{--tw-text-opacity:1;color:rgb(10 102 194 / var(--tw-text-opacity, 1))}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208 / var(--tw-text-opacity, 1))}.text-ng-cyan{--tw-text-opacity:1;color:rgb(50 168 184 / var(--tw-text-opacity, 1))}.text-ng-navy{--tw-text-opacity:1;color:rgb(18 44 68 / var(--tw-text-opacity, 1))}.text-ng-ocean{--tw-text-opacity:1;color:rgb(31 122 150 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.selection\:bg-ng-cyan *::selection{--tw-bg-opacity:1;background-color:rgb(50 168 184 / var(--tw-bg-opacity, 1))}.selection\:text-white *::selection{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.selection\:bg-ng-cyan::selection{--tw-bg-opacity:1;background-color:rgb(50 168 184 / var(--tw-bg-opacity, 1))}.selection\:text-white::selection{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:border-ng-cyan:hover{--tw-border-opacity:1;border-color:rgb(50 168 184 / var(--tw-border-opacity, 1))}.hover\:border-ng-cyan\/60:hover{border-color:rgb(50 168 184 / 0.6)}.hover\:bg-emerald-500:hover{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.hover\:bg-ng-cyan:hover{--tw-bg-opacity:1;background-color:rgb(50 168 184 / var(--tw-bg-opacity, 1))}.hover\:bg-ng-navy:hover{--tw-bg-opacity:1;background-color:rgb(18 44 68 / var(--tw-bg-opacity, 1))}.hover\:bg-ng-ocean:hover{--tw-bg-opacity:1;background-color:rgb(31 122 150 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/20:hover{background-color:rgb(255 255 255 / 0.2)}.hover\:bg-ng-cyanSoft:hover{--tw-bg-opacity:1;background-color:rgb(234 247 249 / var(--tw-bg-opacity, 1))}.hover\:bg-ng-navyLight:hover{--tw-bg-opacity:1;background-color:rgb(27 62 94 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-600:hover{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.hover\:text-ng-navy:hover{--tw-text-opacity:1;color:rgb(18 44 68 / var(--tw-text-opacity, 1))}.hover\:text-ng-ocean:hover{--tw-text-opacity:1;color:rgb(31 122 150 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:text-ng-cyan:hover{--tw-text-opacity:1;color:rgb(50 168 184 / var(--tw-text-opacity, 1))}.focus\:border-ng-ocean:focus{--tw-border-opacity:1;border-color:rgb(31 122 150 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:h-24{height:6rem}.sm\:w-24{width:6rem}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:justify-between{justify-content:space-between}.sm\:gap-5{gap:1.25rem}.sm\:gap-6{gap:1.5rem}.sm\:self-center{align-self:center}.sm\:p-5{padding:1.25rem}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-9{padding-top:2.25rem;padding-bottom:2.25rem}.sm\:py-10{padding-top:2.5rem;padding-bottom:2.5rem}.sm\:text-left{text-align:left}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-\[15\.5px\]{font-size:15.5px}.sm\:text-\[15px\]{font-size:15px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}</style>
@@ -162,171 +219,7 @@
        aria-live="polite" aria-atomic="true"></div>
 
   <!-- ═══ MODALE MODIFICA LINK / .ICS ═══ -->
-  <div id="link-ics-modal"
-       class="no-print hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4"
-       role="dialog" aria-modal="true" aria-labelledby="modal-editor-title">
-    <div class="bg-white rounded-2xl border border-ng-border shadow-xl max-w-md w-full p-6 space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 id="modal-editor-title" class="text-base font-extrabold text-ng-navy">Modifica collegamento</h3>
-        <button id="close-modal-editor" type="button"
-                aria-label="Chiudi"
-                class="text-slate-400 hover:text-ng-navy text-sm font-bold px-2 py-1 rounded-lg cursor-pointer">✕</button>
-      </div>
-
-      <div id="modal-url-fields" class="space-y-3 hidden">
-        <div>
-          <label for="modal-url-input" class="block text-xs font-bold text-ng-navy mb-1">Indirizzo URL di destinazione (https://...)</label>
-          <input id="modal-url-input" type="url" placeholder="https://doi.org/..."
-                 class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-ng-ocean">
-        </div>
-      </div>
-
-      <div id="modal-ics-fields" class="space-y-3 hidden">
-        <div>
-          <label for="modal-ics-title" class="block text-xs font-bold text-ng-navy mb-1">Titolo promemoria calendario</label>
-          <input id="modal-ics-title" type="text"
-                 class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-ng-ocean">
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="modal-ics-date" class="block text-xs font-bold text-ng-navy mb-1">Data inizio</label>
-            <input id="modal-ics-date" type="date"
-                   class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-ng-ocean">
-          </div>
-          <div>
-            <label for="modal-ics-days" class="block text-xs font-bold text-ng-navy mb-1">Durata (giorni)</label>
-            <input id="modal-ics-days" type="number" min="1" max="30" value="1"
-                   class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-ng-ocean">
-          </div>
-        </div>
-        <div>
-          <label for="modal-ics-location" class="block text-xs font-bold text-ng-navy mb-1">Luogo o piattaforma</label>
-          <input id="modal-ics-location" type="text"
-                 class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-ng-ocean">
-        </div>
-        <div>
-          <label for="modal-ics-desc" class="block text-xs font-bold text-ng-navy mb-1">Descrizione breve</label>
-          <textarea id="modal-ics-desc" rows="2"
-                    class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-ng-ocean"></textarea>
-        </div>
-      </div>
-
-      <div class="pt-2 flex items-center justify-end gap-2 border-t border-slate-100">
-        <button id="cancel-modal-editor" type="button"
-                class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">Annulla</button>
-        <button id="save-modal-editor" type="button"
-                class="px-4 py-2 rounded-xl text-xs font-bold bg-ng-ocean hover:bg-ng-cyan text-white cursor-pointer">Applica modifica</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══ MODALE CONFIG FIREBASE ═══ -->
-  <div id="firebase-config-modal"
-       class="no-print fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4 hidden"
-       role="dialog" aria-modal="true" aria-labelledby="fb-config-title">
-    <div class="bg-white rounded-2xl border border-ng-border shadow-xl max-w-lg w-full p-6 space-y-4 max-h-[92vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-          <h3 id="fb-config-title" class="text-base font-extrabold text-ng-navy">Configura Firebase (Sync Team Remoto)</h3>
-        </div>
-        <button id="close-fb-config-modal" type="button" aria-label="Chiudi"
-                class="text-slate-400 hover:text-ng-navy text-sm font-bold px-2 py-1 rounded-lg cursor-pointer">✕</button>
-      </div>
-
-      <p class="text-xs text-slate-600 leading-relaxed bg-ng-bg p-3 rounded-xl border border-ng-border">
-        Incolla qui i 4 parametri del tuo progetto <strong>Firebase</strong>
-        (li trovi in <em>Impostazioni progetto → Le tue app → App Web</em>).
-        Poi clicca su <strong>Scarica index.html configurato</strong> per ottenere il file pronto
-        da caricare su GitHub Pages o Firebase Hosting per tutto il team.
-      </p>
-
-      <div class="space-y-3">
-        <div>
-          <label for="fb-cfg-apiKey" class="block text-xs font-bold text-ng-navy mb-1">apiKey</label>
-          <input id="fb-cfg-apiKey" type="text" placeholder="AIzaSy..."
-                 class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono focus:outline-none focus:border-ng-ocean">
-        </div>
-        <div>
-          <label for="fb-cfg-authDomain" class="block text-xs font-bold text-ng-navy mb-1">authDomain</label>
-          <input id="fb-cfg-authDomain" type="text" placeholder="tuo-progetto.firebaseapp.com"
-                 class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono focus:outline-none focus:border-ng-ocean">
-        </div>
-        <div>
-          <label for="fb-cfg-databaseURL" class="block text-xs font-bold text-ng-navy mb-1">databaseURL</label>
-          <input id="fb-cfg-databaseURL" type="url"
-                 placeholder="https://tuo-progetto-default-rtdb.europe-west1.firebasedatabase.app"
-                 class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono focus:outline-none focus:border-ng-ocean">
-        </div>
-        <div>
-          <label for="fb-cfg-projectId" class="block text-xs font-bold text-ng-navy mb-1">projectId</label>
-          <input id="fb-cfg-projectId" type="text" placeholder="tuo-progetto"
-                 class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono focus:outline-none focus:border-ng-ocean">
-        </div>
-      </div>
-
-      <div class="pt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100">
-        <button id="save-fb-config-local-btn" type="button"
-                class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-ng-navy cursor-pointer">
-          Salva nel browser
-        </button>
-        <button id="export-configured-html-btn" type="button"
-                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-ng-ocean hover:bg-ng-cyan text-white shadow-xs cursor-pointer">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-          </svg>
-          <span>Scarica index.html configurato</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═══ MODALE PUBBLICA SU CLOUD ═══ -->
-  <div id="firebase-publish-modal"
-       class="no-print hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4"
-       role="dialog" aria-modal="true" aria-labelledby="fb-publish-title">
-    <div class="bg-white rounded-2xl border border-ng-border shadow-xl max-w-md w-full p-6 space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-          <h3 id="fb-publish-title" class="text-base font-extrabold text-ng-navy">Accesso area redazione</h3>
-        </div>
-        <button id="close-fb-publish-modal" type="button" aria-label="Chiudi"
-                class="text-slate-400 hover:text-ng-navy text-sm font-bold px-2 py-1 rounded-lg cursor-pointer">✕</button>
-      </div>
-
-        <p class="text-xs text-slate-600 leading-relaxed">
-        Inserisci le tue credenziali redazionali <strong>NextGen</strong>.
-        Dopo l'accesso, la barra degli strumenti editoriali comparirà in alto.
-      </p>
-
-      <form id="firebase-publish-form" class="space-y-3">
-        <div>
-          <label for="fb-pub-email" class="block text-xs font-bold text-ng-navy mb-1">Email redazione</label>
-          <input id="fb-pub-email" type="email" required placeholder="nome@nextgenchimicifarmaceutici.it"
-                 class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-ng-ocean">
-        </div>
-        <div>
-          <label for="fb-pub-password" class="block text-xs font-bold text-ng-navy mb-1">Password</label>
-          <input id="fb-pub-password" type="password" required placeholder="••••••••"
-                 class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-ng-ocean">
-        </div>
-
-        <div id="fb-publish-error" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 text-xs font-medium text-rose-700"></div>
-
-        <div class="pt-2 flex items-center justify-end gap-2 border-t border-slate-100">
-          <button id="cancel-fb-publish-modal" type="button"
-                  class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">Annulla</button>
-          <button id="confirm-fb-publish-btn" type="submit"
-                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-xs cursor-pointer">
-            <span>Accedi</span>
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
+ 
   <!-- ═══ BARRA EDITORIALE SUPERIORE ═══ -->
   <div class="no-print bg-ng-navy text-slate-200 text-xs border-b border-ng-navyLight">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
@@ -340,58 +233,7 @@
         </span>
       </div>
 
-      <div id="editor-toolbar" class="hidden items-center gap-2">
-        <button id="toggle-edit-btn" type="button"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-ng-cyan hover:bg-ng-ocean text-ng-navy hover:text-white font-bold transition-colors cursor-pointer shadow-xs"
-                title="Attiva la modifica diretta di titoli, paragrafi, link e date">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
-          </svg>
-          <span id="toggle-edit-label">Modifica testi</span>
-        </button>
-
-        <button id="publish-cloud-btn" type="button"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition-colors cursor-pointer shadow-xs"
-                title="Pubblica le modifiche online su Firebase per tutto il team">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
-          </svg>
-          <span>Pubblica su Cloud</span>
-        </button>
-
-        <label for="local-logo-input"
-               class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-medium transition-colors cursor-pointer"
-               title="Carica il file PNG ufficiale del logo dal tuo computer">
-          <svg class="w-3.5 h-3.5 text-ng-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-          </svg>
-          <span>Logo PNG</span>
-          <input id="local-logo-input" type="file" accept="image/*" class="hidden">
-        </label>
-
-        <button id="reset-logo-btn" type="button"
-                class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 font-medium transition-colors cursor-pointer"
-                title="Torna al logo vettoriale incorporato">
-          <span>Ripristina SVG</span>
-        </button>
-
-        <button onclick="window.print()" type="button"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold transition-colors cursor-pointer">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
-          </svg>
-          <span>PDF</span>
-        </button>
-        <button id="logout-btn" type="button"
-                class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-rose-200 font-semibold transition-colors cursor-pointer"
-                title="Esci dalla modalità redazione">
-          <span>Esci</span>
-        </button>
-      </div>
+     
     </div>
 
     <div id="edit-mode-banner"
@@ -490,10 +332,10 @@
     <div class="max-w-3xl mx-auto px-4 sm:px-6">
       <ul id="jump-nav"
           class="flex items-center gap-3 sm:gap-6 overflow-x-auto no-scrollbar text-xs sm:text-sm font-medium text-slate-600">
-        <li><a href="#in-breve" class="nav-pill active inline-block whitespace-nowrap py-3 border-b-2 border-transparent hover:text-ng-ocean transition-colors">01. In Breve</a></li>
-        <li><a href="#focus-ricerca" class="nav-pill inline-block whitespace-nowrap py-3 border-b-2 border-transparent hover:text-ng-ocean transition-colors">02. Focus Ricerca</a></li>
-        <li><a href="#dove-ci-vediamo" class="nav-pill inline-block whitespace-nowrap py-3 border-b-2 border-transparent hover:text-ng-ocean transition-colors">03. Dove ci vediamo</a></li>
-        <li><a href="#occasioni" class="nav-pill inline-block whitespace-nowrap py-3 border-b-2 border-transparent hover:text-ng-ocean transition-colors">04. Occasioni per noi</a></li>
+        <li><a href="#in-breve" class="nav-pill active inline-block whitespace-nowrap py-4 sm:py-3 border-b-2 border-transparent hover:text-ng-ocean transition-colors">01. In Breve</a></li>
+<li><a href="#focus-ricerca" class="nav-pill inline-block whitespace-nowrap py-4 sm:py-3 border-b-2 border-transparent hover:text-ng-ocean transition-colors">02. Focus Ricerca</a></li>
+<li><a href="#dove-ci-vediamo" class="nav-pill inline-block whitespace-nowrap py-4 sm:py-3 border-b-2 border-transparent hover:text-ng-ocean transition-colors">03. Dove ci vediamo</a></li>
+<li><a href="#occasioni" class="nav-pill inline-block whitespace-nowrap py-4 sm:py-3 border-b-2 border-transparent hover:text-ng-ocean transition-colors">04. Occasioni per noi</a></li>
       </ul>
     </div>
   </nav>
@@ -811,7 +653,7 @@
         <p class="mt-1 text-xs text-slate-500">
           Diccelo con un clic: ci aiuta a calibrare il prossimo numero di Principio Attivo.
         </p>
-        <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+        <div class="mt-4 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-2.5">
           <button type="button" data-reaction="Utile"
                   class="reaction-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-ng-bg hover:bg-ng-cyanSoft text-ng-navy hover:text-ng-ocean border border-ng-border hover:border-ng-cyan transition-all cursor-pointer">
             👍 Utile
@@ -880,13 +722,13 @@
         <p data-editable="true" class="mt-1">
           Fatto da giovani chimici farmaceutici per i giovani chimici farmaceutici in Italia.
         </p>
-               <p class="mt-2">
-          <a href="archivio.html" class="text-ng-ocean hover:underline font-semibold">Archivio numeri</a>
-          ·
-          <a href="feed.xml" class="text-ng-ocean hover:underline font-semibold">RSS</a>
-          ·
-          <a href="#" id="editor-login-link" class="text-slate-400 hover:text-ng-ocean">Area redazione</a>
-        </p>
+         <p class="mt-2">
+  <a href="archivio.html" class="text-ng-ocean hover:underline font-semibold">Archivio numeri</a>
+  ·
+  <a href="feed.xml" class="text-ng-ocean hover:underline font-semibold">RSS</a>
+  ·
+  <a href="admin.html" class="text-slate-400 hover:text-ng-ocean">Area redazione</a>
+</p>
       </div>
       <div class="no-print flex items-center gap-3">
         <a href="https://www.linkedin.com" data-edit-link="true" target="_blank" rel="noopener noreferrer"
@@ -901,10 +743,10 @@
   <!-- ═══════════════════════════════════════════════════════════════════════
        JAVASCRIPT
        ═══════════════════════════════════════════════════════════════════════ -->
-  <script>
-  // =========================================================================
-  // 0. CONFIGURAZIONE FIREBASE — MODIFICABILE DAL BROWSER
-  // =========================================================================
+ <script>
+  // ═══════════════════════════════════════════════════════════════════════
+  // FIREBASE
+  // ═══════════════════════════════════════════════════════════════════════
   const FIREBASE_CONFIG = {
     "apiKey": "AIzaSyB-kDqN2d3WoIGEQCgU5zqx3S1AjjVYZow",
     "authDomain": "ngcf-newsletter.firebaseapp.com",
@@ -912,352 +754,128 @@
     "projectId": "ngcf-newsletter"
   };
 
-  const FB_CONFIG_STORAGE_KEY = 'ng_firebase_config';
-  const FB_EMAIL_STORAGE_KEY = 'ng_firebase_last_email';
+  // ═══════════════════════════════════════════════════════════════════════
+  // TOAST
+  // ═══════════════════════════════════════════════════════════════════════
+  function mostraToast(msg) {
+    const c = document.getElementById('toast-container');
+    if (!c) return;
+    const t = document.createElement('div');
+    t.className = 'pointer-events-auto flex items-center gap-2 bg-ng-navy text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg border border-ng-ocean transition-all duration-300 opacity-0 translate-y-2';
+    t.innerHTML = `<span class="text-ng-cyan font-bold">✓</span><span>${msg}</span>`;
+    c.appendChild(t);
+    requestAnimationFrame(() => t.classList.remove('opacity-0','translate-y-2'));
+    setTimeout(() => { t.classList.add('opacity-0','translate-y-2'); setTimeout(() => t.remove(), 300); }, 3000);
+  }
 
-  // FIX: localStorage ha priorità sul config hardcoded.
-  // Prima era il contrario e il salvataggio non aveva effetto.
-  function getActiveFirebaseConfig() {
+  // ═══════════════════════════════════════════════════════════════════════
+  // .ICS GENERATOR
+  // ═══════════════════════════════════════════════════════════════════════
+  function scaricaICS({ titolo, dataInizio, giorniDurata = 1, descrizione, luogo, nomeFile }) {
     try {
-      const raw = localStorage.getItem(FB_CONFIG_STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && parsed.apiKey && parsed.databaseURL && parsed.projectId) {
-          return parsed;
-        }
-      }
-    } catch (e) {}
-    return { ...FIREBASE_CONFIG };
-  }
-
-  function isFirebaseConfigured(cfg) {
-    const t = cfg || getActiveFirebaseConfig();
-    return Boolean(t && t.apiKey && t.databaseURL && t.projectId);
-  }
-
-  // =========================================================================
-  // 1. TOAST
-  // =========================================================================
-  function mostraToast(messaggio) {
-    const container = document.getElementById('toast-container');
-    if (!container) return;
-    const toast = document.createElement('div');
-    toast.className = 'pointer-events-auto flex items-center gap-2 bg-ng-navy text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg border border-ng-ocean transition-all duration-300 opacity-0 translate-y-2';
-    toast.innerHTML = `<span class="text-ng-cyan font-bold">✓</span><span>${messaggio}</span>`;
-    container.appendChild(toast);
-    requestAnimationFrame(() => toast.classList.remove('opacity-0', 'translate-y-2'));
-    setTimeout(() => {
-      toast.classList.add('opacity-0', 'translate-y-2');
-      setTimeout(() => toast.remove(), 300);
-    }, 3200);
-  }
-
-  // =========================================================================
-  // 2. HELPER ACCESSIBILITÀ MODALI (Esc + click backdrop)
-  // =========================================================================
-  function setupModalA11y(modalEl, closeFn) {
-    if (!modalEl) return;
-    modalEl.addEventListener('click', (e) => {
-      if (e.target === modalEl) closeFn();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !modalEl.classList.contains('hidden')) {
-        closeFn();
-      }
-    });
-  }
-
-  // =========================================================================
-  // 3. MODALITÀ MODIFICA TESI NEL BROWSER
-  // =========================================================================
-  let modalitaModificaAttiva = false;
-  let elementoInModifica = null;
-  let tipoElementoInModifica = null;
-
-  const toggleEditBtn = document.getElementById('toggle-edit-btn');
-  const toggleEditLabel = document.getElementById('toggle-edit-label');
-  const editModeBanner = document.getElementById('edit-mode-banner');
-  const saveHtmlBtn = document.getElementById('save-html-btn');
-
-  function impostaModalitaModifica(attiva) {
-    modalitaModificaAttiva = attiva;
-    document.body.classList.toggle('is-editing', attiva);
-
-    document.querySelectorAll('[data-editable="true"]').forEach((el) => {
-      if (attiva) {
-        el.setAttribute('contenteditable', 'true');
-        el.setAttribute('spellcheck', 'true');
-      } else {
-        el.removeAttribute('contenteditable');
-        el.removeAttribute('spellcheck');
-      }
-    });
-
-    // Inietta/rimuove bottoncino ✎ sui link (per editing URL da mobile)
-    if (attiva) {
-      document.querySelectorAll('a[data-edit-link="true"]').forEach((link) => {
-        if (!link.querySelector('.edit-link-btn')) {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'edit-link-btn';
-          btn.textContent = '✎';
-          btn.title = 'Modifica URL del collegamento';
-          btn.setAttribute('aria-label', 'Modifica URL');
-          btn.onclick = (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            apriModaleLink(link);
-          };
-          link.appendChild(btn);
-        }
-      });
-    } else {
-      document.querySelectorAll('.edit-link-btn').forEach(b => b.remove());
-    }
-
-    if (toggleEditLabel) {
-      toggleEditLabel.textContent = attiva ? 'Fine modifica' : 'Modifica testi';
-    }
-    if (toggleEditBtn) {
-      toggleEditBtn.classList.toggle('bg-amber-400', attiva);
-      toggleEditBtn.classList.toggle('bg-ng-cyan', !attiva);
-    }
-    if (editModeBanner) {
-      editModeBanner.classList.toggle('hidden', !attiva);
+      const anno = parseInt(dataInizio.slice(0,4), 10);
+      const mese = parseInt(dataInizio.slice(4,6), 10) - 1;
+      const giorno = parseInt(dataInizio.slice(6,8), 10);
+      const fine = new Date(Date.UTC(anno, mese, giorno + giorniDurata));
+      const dataFine = fine.toISOString().slice(0,10).replace(/-/g, '');
+      const dtStamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+      const uid = `${dataInizio}-${Math.random().toString(36).substring(2,8)}@nextgenchimicifarmaceutici.it`;
+      const esc = t => String(t).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
+      const ics = [
+        'BEGIN:VCALENDAR','VERSION:2.0',
+        'PRODID:-//NextGen Chimici Farmaceutici//Principio Attivo//IT',
+        'CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',
+        `UID:${uid}`,`DTSTAMP:${dtStamp}`,
+        `DTSTART;VALUE=DATE:${dataInizio}`,`DTEND;VALUE=DATE:${dataFine}`,
+        `SUMMARY:${esc(titolo)}`,`DESCRIPTION:${esc(descrizione)}`,
+        `LOCATION:${esc(luogo)}`,'END:VEVENT','END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = nomeFile || 'promemoria.ics';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      mostraToast(`Promemoria scaricato: ${nomeFile}`);
+    } catch (err) {
+      console.error('ICS error:', err);
+      mostraToast('Impossibile generare il file .ics.');
     }
   }
 
-  toggleEditBtn?.addEventListener('click', () => {
-    impostaModalitaModifica(!modalitaModificaAttiva);
-    mostraToast(modalitaModificaAttiva
-      ? 'Modalità modifica attiva: clicca sui testi. Per i link usa il pulsante ✎.'
-      : 'Modifica completata! Ricorda di premere "Salva HTML" o "Pubblica su Cloud".');
-  });
-
-  // Duplica / elimina elementi in edit mode
-  function duplicaElemento(btn, selettore) {
-    const card = btn.closest(selettore);
-    if (!card || !card.parentElement) return;
-    const clone = card.cloneNode(true);
-    card.parentElement.insertBefore(clone, card.nextSibling);
-    if (modalitaModificaAttiva) impostaModalitaModifica(true);
-    mostraToast('Elemento duplicato!');
-  }
-  function eliminaElemento(btn, selettore) {
-    const card = btn.closest(selettore);
-    if (!card || !card.parentElement) return;
-    if (card.parentElement.querySelectorAll(selettore).length <= 1) {
-      mostraToast('Deve rimanere almeno un elemento.');
-      return;
-    }
-    card.remove();
-    mostraToast('Elemento rimosso.');
-  }
-
-  // Modale link/ics
-  const linkIcsModal = document.getElementById('link-ics-modal');
-  const modalEditorTitle = document.getElementById('modal-editor-title');
-  const modalUrlFields = document.getElementById('modal-url-fields');
-  const modalIcsFields = document.getElementById('modal-ics-fields');
-  const modalUrlInput = document.getElementById('modal-url-input');
-  const modalIcsTitle = document.getElementById('modal-ics-title');
-  const modalIcsDate = document.getElementById('modal-ics-date');
-  const modalIcsDays = document.getElementById('modal-ics-days');
-  const modalIcsLocation = document.getElementById('modal-ics-location');
-  const modalIcsDesc = document.getElementById('modal-ics-desc');
-
-  function apriModaleLink(anchorEl) {
-    elementoInModifica = anchorEl;
-    tipoElementoInModifica = 'link';
-    if (modalEditorTitle) modalEditorTitle.textContent = 'Modifica URL del collegamento';
-    modalUrlFields?.classList.remove('hidden');
-    modalIcsFields?.classList.add('hidden');
-    if (modalUrlInput) modalUrlInput.value = anchorEl.getAttribute('href') || 'https://';
-    linkIcsModal?.classList.remove('hidden');
-  }
-
-  function apriModaleICS(btnEl) {
-    elementoInModifica = btnEl;
-    tipoElementoInModifica = 'ics';
-    if (modalEditorTitle) modalEditorTitle.textContent = 'Modifica promemoria calendario (.ics)';
-    modalUrlFields?.classList.add('hidden');
-    modalIcsFields?.classList.remove('hidden');
-
-    const rawDate = btnEl.getAttribute('data-ics-date') || '20270131';
-    const isoDate = rawDate.length === 8
-      ? `${rawDate.slice(0,4)}-${rawDate.slice(4,6)}-${rawDate.slice(6,8)}`
-      : '2027-01-31';
-
-    if (modalIcsTitle) modalIcsTitle.value = btnEl.getAttribute('data-ics-title') || '';
-    if (modalIcsDate) modalIcsDate.value = isoDate;
-    if (modalIcsDays) modalIcsDays.value = btnEl.getAttribute('data-ics-days') || '1';
-    if (modalIcsLocation) modalIcsLocation.value = btnEl.getAttribute('data-ics-location') || '';
-    if (modalIcsDesc) modalIcsDesc.value = btnEl.getAttribute('data-ics-desc') || '';
-    linkIcsModal?.classList.remove('hidden');
-  }
-
-  function chiudiModaleEditor() {
-    linkIcsModal?.classList.add('hidden');
-    elementoInModifica = null;
-    tipoElementoInModifica = null;
-  }
-
-  document.getElementById('close-modal-editor')?.addEventListener('click', chiudiModaleEditor);
-  document.getElementById('cancel-modal-editor')?.addEventListener('click', chiudiModaleEditor);
-  setupModalA11y(linkIcsModal, chiudiModaleEditor);
-
-  document.getElementById('save-modal-editor')?.addEventListener('click', () => {
-    if (!elementoInModifica) return;
-    if (tipoElementoInModifica === 'link' && modalUrlInput) {
-      const nuovoUrl = modalUrlInput.value.trim();
-      if (nuovoUrl) {
-        elementoInModifica.setAttribute('href', nuovoUrl);
-        mostraToast('Link aggiornato!');
-      }
-    } else if (tipoElementoInModifica === 'ics') {
-      const titolo = modalIcsTitle?.value.trim() || 'Evento NextGen';
-      const dataIso = modalIcsDate?.value || '2027-01-31';
-      const dataCompatta = dataIso.replace(/-/g, '');
-      elementoInModifica.setAttribute('data-ics-title', titolo);
-      elementoInModifica.setAttribute('data-ics-date', dataCompatta);
-      elementoInModifica.setAttribute('data-ics-days', modalIcsDays?.value || '1');
-      elementoInModifica.setAttribute('data-ics-location', modalIcsLocation?.value.trim() || '');
-      elementoInModifica.setAttribute('data-ics-desc', modalIcsDesc?.value.trim() || '');
-      mostraToast('Parametri calendario aggiornati!');
-    }
-    chiudiModaleEditor();
-  });
-
-  // Click handler unificato: link, ICS, altro
+  // Click handler ICS
   document.addEventListener('click', (e) => {
-    // Link editabile: apri modale solo se il click NON è su testo contenteditable
-    // o se è sul bottone ✎ (che ha già il suo handler).
-    const editLink = e.target.closest('a[data-edit-link="true"]');
-    if (editLink && modalitaModificaAttiva) {
-      if (e.target.classList.contains('edit-link-btn')) return; // gestito altrove
-      const isOnEditable = e.target.closest('[data-editable="true"]') !== null;
-      const isModifier = e.altKey || e.ctrlKey || e.metaKey;
-      if (isOnEditable && !isModifier) {
-        return; // lascia editare il testo
-      }
-      e.preventDefault();
-      apriModaleLink(editLink);
-      return;
-    }
-
-    // ICS button
     const icsBtn = e.target.closest('button[data-ics-btn="true"]');
     if (icsBtn) {
       e.preventDefault();
-      if (modalitaModificaAttiva) {
-        apriModaleICS(icsBtn);
-      } else {
-        scaricaICS({
-          titolo: icsBtn.getAttribute('data-ics-title') || 'Evento NextGen',
-          dataInizio: icsBtn.getAttribute('data-ics-date') || '20270131',
-          giorniDurata: parseInt(icsBtn.getAttribute('data-ics-days') || '1', 10),
-          descrizione: icsBtn.getAttribute('data-ics-desc') || '',
-          luogo: icsBtn.getAttribute('data-ics-location') || '',
-          nomeFile: icsBtn.getAttribute('data-ics-file') || 'promemoria-nextgen.ics'
-        });
-      }
+      scaricaICS({
+        titolo: icsBtn.getAttribute('data-ics-title') || 'Evento NextGen',
+        dataInizio: icsBtn.getAttribute('data-ics-date') || '20270131',
+        giorniDurata: parseInt(icsBtn.getAttribute('data-ics-days') || '1', 10),
+        descrizione: icsBtn.getAttribute('data-ics-desc') || '',
+        luogo: icsBtn.getAttribute('data-ics-location') || '',
+        nomeFile: icsBtn.getAttribute('data-ics-file') || 'promemoria.ics'
+      });
     }
   });
 
-  // Salva HTML pulito
-  saveHtmlBtn?.addEventListener('click', () => {
-    const eraInModifica = modalitaModificaAttiva;
-    if (eraInModifica) impostaModalitaModifica(false);
-    chiudiModaleEditor();
-    const tc = document.getElementById('toast-container');
-    if (tc) tc.innerHTML = '';
+  // ═══════════════════════════════════════════════════════════════════════
+  // NAV HIGHLIGHT
+  // ═══════════════════════════════════════════════════════════════════════
+  const sezioni = ['in-breve','focus-ricerca','dove-ci-vediamo','occasioni'];
+  const navLinks = document.querySelectorAll('#jump-nav .nav-pill');
+  function aggiornaNav() {
+    const y = window.scrollY + 135;
+    let cur = sezioni[0];
+    for (const id of sezioni) {
+      const el = document.getElementById(id);
+      if (el && el.offsetTop <= y) cur = id;
+    }
+    navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href')?.replace('#','') === cur));
+  }
+  window.addEventListener('scroll', aggiornaNav, { passive: true });
+  aggiornaNav();
 
-    const htmlCompleto = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-    const blob = new Blob([htmlCompleto], { type: 'text/html;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'principio_attivo_aggiornato.html';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-
-    if (eraInModifica) impostaModalitaModifica(true);
-    mostraToast('File scaricato.');
-  });
-
-  // =========================================================================
-  // 4. FIREBASE SYNC
-  // =========================================================================
-  let firebaseReady = false;
-  const ALLOWED_TAGS = [
-    'div','section','article','header','footer','nav','main','aside',
-    'h1','h2','h3','h4','h5','h6','p','span','a','button','ul','ol','li',
-    'strong','em','b','i','br','hr','img','svg','path','circle','line','text',
-    'defs','linearGradient','stop','g','rect','polygon','polyline',
-    'input','textarea','label','form','select','option',
-    'table','thead','tbody','tr','th','td',
-    'blockquote','code','pre','figure','figcaption'
-  ];
-  const ALLOWED_ATTR = [
-    'href','class','id','style','target','rel','title','type','value',
-    'src','alt','width','height','viewBox','fill','stroke','stroke-width',
-    'stroke-linecap','stroke-linejoin','d','x','y','x1','x2','y1','y2',
-    'cx','cy','r','rx','ry','transform','gradientUnits','offset','stop-color',
-    'aria-hidden','aria-label','aria-live','aria-modal','role','xmlns',
-    'data-editable','data-edit-link','data-ics-btn','data-ics-title',
-    'data-ics-date','data-ics-days','data-ics-desc','data-ics-file',
-    'data-ics-location','data-reaction','contenteditable','spellcheck','onclick'
-  ];
-
-  function applyContentSanitized(html) {
-    const container = document.getElementById('newsletter-content');
-    if (!container || !html) return;
-    const clean = DOMPurify.sanitize(html, {
-      ALLOWED_TAGS, ALLOWED_ATTR, ALLOW_DATA_ATTR: true
+  // ═══════════════════════════════════════════════════════════════════════
+  // FEEDBACK / PROPOSTE (rebind dopo sync Firebase)
+  // ═══════════════════════════════════════════════════════════════════════
+  function bindNewsletterInteractions() {
+    document.querySelectorAll('.reaction-btn').forEach((btn) => {
+      btn.onclick = () => {
+        const scelta = btn.getAttribute('data-reaction');
+        const p = document.getElementById('feedback-prompt');
+        const t = document.getElementById('feedback-thanks');
+        const l = document.getElementById('feedback-chosen-label');
+        if (l) l.textContent = `Hai votato "${scelta}". Grazie!`;
+        p?.classList.add('hidden'); t?.classList.remove('hidden');
+        mostraToast('Voto registrato!');
+      };
     });
-    container.innerHTML = clean;
-    bindNewsletterInteractions();
-    // Se siamo in edit mode, riapplica gli attributi contenteditable
-    if (modalitaModificaAttiva) impostaModalitaModifica(true);
+    const proposeBox = document.getElementById('propose-box');
+    const proposeToggle = document.getElementById('propose-toggle-btn');
+    const closePropose = document.getElementById('close-propose-btn');
+    const sendProposal = document.getElementById('send-proposal-btn');
+    if (proposeToggle) proposeToggle.onclick = () => proposeBox?.classList.toggle('hidden');
+    if (closePropose) closePropose.onclick = () => proposeBox?.classList.add('hidden');
+    if (sendProposal) sendProposal.onclick = () => {
+      const labEl = document.getElementById('propose-lab');
+      const linkEl = document.getElementById('propose-link');
+      const lab = labEl?.value.trim(), link = linkEl?.value.trim();
+      if (!lab && !link) { mostraToast('Inserisci almeno il nome del gruppo o il DOI.'); return; }
+      if (labEl) labEl.value = '';
+      if (linkEl) linkEl.value = '';
+      proposeBox?.classList.add('hidden');
+      mostraToast('Segnalazione ricevuta dal team!');
+    };
   }
 
+  // ═══════════════════════════════════════════════════════════════════════
+  // FIREBASE SYNC (solo lettura)
+  // ═══════════════════════════════════════════════════════════════════════
   function initFirebaseSync() {
-    const cfg = getActiveFirebaseConfig();
-    if (!isFirebaseConfigured(cfg) || typeof firebase === 'undefined') return false;
-
+    if (typeof firebase === 'undefined') return false;
     try {
-      if (!firebase.apps.length) firebase.initializeApp(cfg);
-            firebaseReady = true;
-
-      // NEW: mostra/nascondi la barra redazione in base allo stato di autenticazione
-      let _redazioneHandled = false;
-      firebase.auth().onAuthStateChanged((user) => {
-        const toolbar = document.getElementById('editor-toolbar');
-        const loginLink = document.getElementById('editor-login-link');
-        if (toolbar) {
-          if (user) {
-            toolbar.classList.remove('hidden');
-            toolbar.classList.add('flex', 'flex-wrap');
-            loginLink?.classList.add('hidden');
-          } else {
-            toolbar.classList.add('hidden');
-            toolbar.classList.remove('flex', 'flex-wrap');
-            loginLink?.classList.remove('hidden');
-            if (modalitaModificaAttiva) impostaModalitaModifica(false);
-          }
-        }
-        // Auto-apertura modale login se URL contiene ?redazione=1
-        if (!_redazioneHandled) {
-          _redazioneHandled = true;
-          const params = new URLSearchParams(location.search);
-          if (params.get('redazione') === '1' && !user) {
-            apriModalePubblicaFirebase();
-          }
-        }
-      });
-
+      if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
       const badge = document.getElementById('cloud-sync-badge');
       const badgeText = document.getElementById('cloud-sync-text');
       badge?.classList.remove('hidden');
@@ -1266,15 +884,16 @@
       firebase.database().ref('newsletter').on('value',
         (snapshot) => {
           const data = snapshot.val();
-          if (!data) {
-            if (badgeText) badgeText.textContent = 'Online · Bozza iniziale';
+          if (!data || !data.html) {
+            if (badgeText) badgeText.textContent = 'Online';
             return;
           }
-          if (!modalitaModificaAttiva && data.html) {
-            applyContentSanitized(data.html);
-          }
-          if (data.logo && typeof data.logo === 'string') {
-            applicaLogoCustom(data.logo);
+          const container = document.getElementById('newsletter-content');
+          if (container) {
+            // Sanitizzazione con DOMPurify
+            const clean = DOMPurify.sanitize(data.html, { ADD_ATTR: ['target'] });
+            container.innerHTML = clean;
+            bindNewsletterInteractions();
           }
           if (badgeText && data.updatedAt) {
             badgeText.textContent = `Online · ${data.updatedAt}`;
@@ -1288,389 +907,16 @@
       return true;
     } catch (err) {
       console.error('Firebase init error:', err);
-      mostraToast('Configurazione Firebase non valida.');
       return false;
     }
   }
 
-  // Modale config Firebase
-  const fbConfigModal = document.getElementById('firebase-config-modal');
-  const fbCfgApiKey = document.getElementById('fb-cfg-apiKey');
-  const fbCfgAuthDomain = document.getElementById('fb-cfg-authDomain');
-  const fbCfgDatabaseURL = document.getElementById('fb-cfg-databaseURL');
-  const fbCfgProjectId = document.getElementById('fb-cfg-projectId');
-
-  function apriModaleConfigFirebase() {
-    const cfg = getActiveFirebaseConfig();
-    if (fbCfgApiKey) fbCfgApiKey.value = cfg.apiKey || '';
-    if (fbCfgAuthDomain) fbCfgAuthDomain.value = cfg.authDomain || '';
-    if (fbCfgDatabaseURL) fbCfgDatabaseURL.value = cfg.databaseURL || '';
-    if (fbCfgProjectId) fbCfgProjectId.value = cfg.projectId || '';
-    fbConfigModal?.classList.remove('hidden');
-  }
-  function chiudiModaleConfigFirebase() { fbConfigModal?.classList.add('hidden'); }
-
-  function leggiCampiConfigFirebase() {
-    return {
-      apiKey: (fbCfgApiKey?.value || '').trim(),
-      authDomain: (fbCfgAuthDomain?.value || '').trim(),
-      databaseURL: (fbCfgDatabaseURL?.value || '').trim().replace(/\/$/, ''),
-      projectId: (fbCfgProjectId?.value || '').trim()
-    };
-  }
-
-  document.getElementById('open-fb-config-btn')?.addEventListener('click', apriModaleConfigFirebase);
-  document.getElementById('close-fb-config-modal')?.addEventListener('click', chiudiModaleConfigFirebase);
-  setupModalA11y(fbConfigModal, chiudiModaleConfigFirebase);
-
-  document.getElementById('save-fb-config-local-btn')?.addEventListener('click', () => {
-    const c = leggiCampiConfigFirebase();
-    if (!c.apiKey || !c.databaseURL || !c.projectId) {
-      mostraToast('Compila apiKey, databaseURL e projectId.');
-      return;
-    }
-    try { localStorage.setItem(FB_CONFIG_STORAGE_KEY, JSON.stringify(c)); } catch (e) {}
-    chiudiModaleConfigFirebase();
-    if (initFirebaseSync()) mostraToast('Configurazione salvata nel browser.');
-  });
-
-  document.getElementById('export-configured-html-btn')?.addEventListener('click', () => {
-    const c = leggiCampiConfigFirebase();
-    if (!c.apiKey || !c.databaseURL || !c.projectId) {
-      mostraToast('Compila i campi prima di esportare.');
-      return;
-    }
-    try { localStorage.setItem(FB_CONFIG_STORAGE_KEY, JSON.stringify(c)); } catch (e) {}
-    const eraEdit = modalitaModificaAttiva;
-    if (eraEdit) impostaModalitaModifica(false);
-    chiudiModaleEditor(); chiudiModaleConfigFirebase(); chiudiModalePubblicaFirebase();
-    const tc = document.getElementById('toast-container');
-    if (tc) tc.innerHTML = '';
-
-    let src = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-    src = src.replace(/const FIREBASE_CONFIG = \{[\s\S]*?\};/,
-      `const FIREBASE_CONFIG = ${JSON.stringify(c, null, 2)};`);
-
-    const blob = new Blob([src], { type: 'text/html;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = 'index.html';
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-
-    if (eraEdit) impostaModalitaModifica(true);
-    initFirebaseSync();
-    mostraToast('Scaricato index.html configurato.');
-  });
-  // NEW: funzione di pubblicazione riusabile
-  async function pubblicaContenuto() {
-    const user = firebase.auth().currentUser;
-    if (!user) throw new Error('Utente non autenticato');
-
-    const eraEdit = modalitaModificaAttiva;
-    if (eraEdit) impostaModalitaModifica(false);
-
-    const contentEl = document.getElementById('newsletter-content');
-    const cleanHtml = contentEl ? contentEl.innerHTML : '';
-    const logoImg = document.getElementById('custom-logo-img');
-    const customLogoDataUrl = (logoImg && !logoImg.classList.contains('hidden') && logoImg.src)
-      ? logoImg.src : '';
-
-    const now = new Date();
-    const ts = now.getTime();
-    const dataItaliana = now.toLocaleString('it-IT', {
-      day: '2-digit', month: '2-digit', year: 'numeric',
-      hour: '2-digit', minute: '2-digit'
-    });
-
-    const payload = {
-      html: cleanHtml,
-      logo: customLogoDataUrl,
-      updatedAt: dataItaliana,
-      author: user.email
-    };
-
-    await firebase.database().ref('newsletter').set(payload);
-    await firebase.database().ref('newsletter_history/' + ts).set(payload);
-
-    return user.email;
-  }
-
-  // Modale pubblica (ora: login redazione)
-  const fbPublishModal = document.getElementById('firebase-publish-modal');
-  const fbPublishForm = document.getElementById('firebase-publish-form');
-  const fbPubEmail = document.getElementById('fb-pub-email');
-  const fbPubPassword = document.getElementById('fb-pub-password');
-  const fbPublishError = document.getElementById('fb-publish-error');
-  const confirmFbPublishBtn = document.getElementById('confirm-fb-publish-btn');
-
-  function apriModalePubblicaFirebase() {
-    if (!isFirebaseConfigured()) {
-      mostraToast('Configura prima le chiavi Firebase.');
-      apriModaleConfigFirebase();
-      return;
-    }
-    if (!firebaseReady) initFirebaseSync();
-    fbPublishError?.classList.add('hidden');
-    try {
-      const savedEmail = localStorage.getItem(FB_EMAIL_STORAGE_KEY);
-      if (savedEmail && fbPubEmail && !fbPubEmail.value) fbPubEmail.value = savedEmail;
-    } catch (e) {}
-    fbPublishModal?.classList.remove('hidden');
-  }
-  function chiudiModalePubblicaFirebase() { fbPublishModal?.classList.add('hidden'); }
-
-    document.getElementById('publish-cloud-btn')?.addEventListener('click', async () => {
-    if (!isFirebaseConfigured()) {
-      mostraToast('Firebase non configurato.');
-      return;
-    }
-    if (!firebaseReady) initFirebaseSync();
-
-    if (!firebase.auth().currentUser) {
-      apriModalePubblicaFirebase();
-      return;
-    }
-
-    try {
-      const email = await pubblicaContenuto();
-      mostraToast(`Pubblicato da ${email}!`);
-    } catch (err) {
-      console.error('Publish error:', err);
-      mostraToast('Errore pubblicazione: ' + (err.message || 'riprova'));
-    }
-  });
-
-  // NEW: link "Area redazione" nel footer
-  document.getElementById('editor-login-link')?.addEventListener('click', (e) => {
-    e.preventDefault();
-    if (firebase.auth().currentUser) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-    apriModalePubblicaFirebase();
-  });
-
-  // NEW: pulsante "Esci"
-  document.getElementById('logout-btn')?.addEventListener('click', async () => {
-    if (modalitaModificaAttiva) {
-      if (!window.confirm('Sei in modalità modifica con cambiamenti non pubblicati. Uscire comunque?')) return;
-    }
-    try {
-      await firebase.auth().signOut();
-      mostraToast('Disconnesso dall\'area redazione.');
-    } catch (err) {
-      console.error('Logout error:', err);
-      mostraToast('Errore durante il logout.');
-    }
-  });
-  document.getElementById('close-fb-publish-modal')?.addEventListener('click', chiudiModalePubblicaFirebase);
-  document.getElementById('cancel-fb-publish-modal')?.addEventListener('click', chiudiModalePubblicaFirebase);
-  setupModalA11y(fbPublishModal, chiudiModalePubblicaFirebase);
-
-    fbPublishForm?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const email = (fbPubEmail?.value || '').trim();
-    const password = fbPubPassword?.value || '';
-    if (!email || !password) return;
-
-    fbPublishError?.classList.add('hidden');
-    if (confirmFbPublishBtn) {
-      confirmFbPublishBtn.disabled = true;
-      confirmFbPublishBtn.textContent = 'Accesso...';
-    }
-
-    try {
-      await firebase.auth().signInWithEmailAndPassword(email, password);
-      try { localStorage.setItem(FB_EMAIL_STORAGE_KEY, email); } catch (e) {}
-      if (fbPubPassword) fbPubPassword.value = '';
-      chiudiModalePubblicaFirebase();
-      mostraToast(`Accesso effettuato come ${email}`);
-      // La barra apparirà automaticamente via onAuthStateChanged
-    } catch (err) {
-      console.error('Login error:', err);
-      let msg = 'Errore durante l\'accesso.';
-      if (err && (err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential' || err.code === 'auth/user-not-found')) {
-        msg = 'Email o password non corrette.';
-      } else if (err && err.message) {
-        msg = err.message;
-      }
-      if (fbPublishError) {
-        fbPublishError.textContent = msg;
-        fbPublishError.classList.remove('hidden');
-      }
-    } finally {
-      if (confirmFbPublishBtn) {
-        confirmFbPublishBtn.disabled = false;
-        confirmFbPublishBtn.textContent = 'Accedi';
-      }
-    }
-  });
-
-  // =========================================================================
-  // 5. LOGO CUSTOM
-  // =========================================================================
-  const STORAGE_LOGO_KEY = 'nextgen_principio_attivo_logo_v1';
-  const localLogoInput = document.getElementById('local-logo-input');
-  const customLogoImg = document.getElementById('custom-logo-img');
-  const inlineNgLogo = document.getElementById('inline-ng-logo');
-  const resetLogoBtn = document.getElementById('reset-logo-btn');
-
-  function applicaLogoCustom(dataUrl) {
-    if (!dataUrl || !customLogoImg || !inlineNgLogo) return;
-    customLogoImg.src = dataUrl;
-    customLogoImg.classList.remove('hidden');
-    inlineNgLogo.classList.add('hidden');
-    resetLogoBtn?.classList.remove('hidden');
-  }
-  function ripristinaLogoSvg() {
-    if (!customLogoImg || !inlineNgLogo) return;
-    customLogoImg.src = '';
-    customLogoImg.classList.add('hidden');
-    inlineNgLogo.classList.remove('hidden');
-    resetLogoBtn?.classList.add('hidden');
-    if (localLogoInput) localLogoInput.value = '';
-    try { localStorage.removeItem(STORAGE_LOGO_KEY); } catch (e) {}
-  }
-  try {
-    const savedLogo = localStorage.getItem(STORAGE_LOGO_KEY);
-    if (savedLogo) applicaLogoCustom(savedLogo);
-  } catch (e) {}
-
-  localLogoInput?.addEventListener('change', (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = function (event) {
-      const base64Data = event.target?.result;
-      if (typeof base64Data === 'string') {
-        applicaLogoCustom(base64Data);
-        try { localStorage.setItem(STORAGE_LOGO_KEY, base64Data); } catch (err) {}
-        mostraToast(`Logo "${file.name}" applicato.`);
-      }
-    };
-    reader.readAsDataURL(file);
-  });
-  resetLogoBtn?.addEventListener('click', () => {
-    ripristinaLogoSvg();
-    mostraToast('Logo SVG ripristinato.');
-  });
-
-  // =========================================================================
-  // 6. .ICS GENERATOR
-  // =========================================================================
-  function scaricaICS({ titolo, dataInizio, giorniDurata = 1, descrizione, luogo, nomeFile }) {
-    try {
-      const anno = parseInt(dataInizio.slice(0,4), 10);
-      const mese = parseInt(dataInizio.slice(4,6), 10) - 1;
-      const giorno = parseInt(dataInizio.slice(6,8), 10);
-      const dataFineObj = new Date(Date.UTC(anno, mese, giorno + giorniDurata));
-      const dataFine = dataFineObj.toISOString().slice(0,10).replace(/-/g, '');
-      const dtStamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-      const uid = `${dataInizio}-${Math.random().toString(36).substring(2,8)}@nextgenchimicifarmaceutici.it`;
-
-      const esc = (t) => String(t).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
-
-      const contenuto = [
-        'BEGIN:VCALENDAR','VERSION:2.0',
-        'PRODID:-//NextGen Chimici Farmaceutici//Principio Attivo//IT',
-        'CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',
-        `UID:${uid}`,`DTSTAMP:${dtStamp}`,
-        `DTSTART;VALUE=DATE:${dataInizio}`,`DTEND;VALUE=DATE:${dataFine}`,
-        `SUMMARY:${esc(titolo)}`,`DESCRIPTION:${esc(descrizione)}`,
-        `LOCATION:${esc(luogo)}`,'END:VEVENT','END:VCALENDAR'
-      ].join('\r\n');
-
-      const blob = new Blob([contenuto], { type: 'text/calendar;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = nomeFile || 'promemoria-nextgen.ics';
-      document.body.appendChild(link); link.click(); document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-      mostraToast(`Promemoria scaricato: ${nomeFile}`);
-    } catch (err) {
-      console.error('ICS error:', err);
-      mostraToast('Impossibile generare il file .ics.');
-    }
-  }
-
-  // =========================================================================
-  // 7. NAV ATTIVA
-  // =========================================================================
-  const sezioni = ['in-breve','focus-ricerca','dove-ci-vediamo','occasioni'];
-  const navLinks = document.querySelectorAll('#jump-nav .nav-pill');
-
-  function aggiornaNav() {
-    const y = window.scrollY + 135;
-    let cur = sezioni[0];
-    for (const id of sezioni) {
-      const el = document.getElementById(id);
-      if (el && el.offsetTop <= y) cur = id;
-    }
-    navLinks.forEach((link) => {
-      const t = link.getAttribute('href')?.replace('#','');
-      link.classList.toggle('active', t === cur);
-    });
-  }
-  window.addEventListener('scroll', aggiornaNav, { passive: true });
-  aggiornaNav();
-
-  // =========================================================================
-  // 8. INTERAZIONI NEWSLETTER (rebindabile dopo sync cloud)
-  // =========================================================================
-  function bindNewsletterInteractions() {
-    document.querySelectorAll('.reaction-btn').forEach((btn) => {
-      btn.onclick = () => {
-        const scelta = btn.getAttribute('data-reaction');
-        const promptBox = document.getElementById('feedback-prompt');
-        const thanksBox = document.getElementById('feedback-thanks');
-        const label = document.getElementById('feedback-chosen-label');
-        if (label) label.textContent = `Hai votato "${scelta}". Grazie!`;
-        promptBox?.classList.add('hidden');
-        thanksBox?.classList.remove('hidden');
-        mostraToast('Voto registrato!');
-      };
-    });
-
-    const proposeBox = document.getElementById('propose-box');
-    const proposeToggle = document.getElementById('propose-toggle-btn');
-    const closePropose = document.getElementById('close-propose-btn');
-    const sendProposal = document.getElementById('send-proposal-btn');
-    if (proposeToggle) proposeToggle.onclick = () => proposeBox?.classList.toggle('hidden');
-    if (closePropose) closePropose.onclick = () => proposeBox?.classList.add('hidden');
-    if (sendProposal) sendProposal.onclick = () => {
-      const labEl = document.getElementById('propose-lab');
-      const linkEl = document.getElementById('propose-link');
-      const lab = labEl?.value.trim();
-      const link = linkEl?.value.trim();
-      if (!lab && !link) {
-        mostraToast('Inserisci almeno il nome del gruppo o il DOI.');
-        return;
-      }
-      if (labEl) labEl.value = '';
-      if (linkEl) linkEl.value = '';
-      proposeBox?.classList.add('hidden');
-      mostraToast('Segnalazione ricevuta dal team!');
-    };
-  }
-
-  // =========================================================================
-  // 9. WARNING BEFOREUNLOAD DURANTE EDITING
-  // =========================================================================
-  window.addEventListener('beforeunload', (e) => {
-    if (modalitaModificaAttiva) {
-      e.preventDefault();
-      e.returnValue = '';
-    }
-  });
-
-  // =========================================================================
+  // ═══════════════════════════════════════════════════════════════════════
   // BOOT
-  // =========================================================================
+  // ═══════════════════════════════════════════════════════════════════════
   bindNewsletterInteractions();
   initFirebaseSync();
-  </script>
+</script>
 
 </body>
 </html>
