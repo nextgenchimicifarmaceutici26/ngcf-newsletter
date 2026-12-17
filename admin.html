@@ -25,157 +25,429 @@
     body { font-family:'Inter',system-ui,sans-serif; background:#f4f7f9; color:#122c44; }
     h1,h2,h3 { font-family:'Plus Jakarta Sans',system-ui,sans-serif; }
     :focus-visible { outline:2px solid #1f7a96; outline-offset:2px; }
+
     .fld { width:100%; padding:.5rem .75rem; border:1px solid #cbd5e1; border-radius:.5rem; font-size:.875rem; background:#fff; color:#122c44; font-family:inherit; }
-    .fld:focus { outline:none; border-color:#1f7a96; }
+    .fld:focus { outline:none; border-color:#1f7a96; box-shadow:0 0 0 3px rgba(31,122,150,.1); }
+    .fld::placeholder { color:#94a3b8; font-style:italic; }
     .lbl { display:block; font-size:.75rem; font-weight:700; color:#122c44; margin-bottom:.25rem; }
+    .hint { font-size:.7rem; color:#64748b; margin-top:.2rem; }
+
+    /* Sezioni colorate come la newsletter */
+    .sec { background:#fff; border:1px solid #dce5ec; border-radius:1rem; padding:1.5rem; }
+    .sec-cyan   { border-left:5px solid #32a8b8; background:#eaf7f9; }
+    .sec-ocean  { border-left:5px solid #1f7a96; }
+    .sec-navy   { border-left:5px solid #122c44; }
+    .sec-slate  { border-left:5px solid #94a3b8; background:#f8fafc; }
+
+    /* Preview panel */
+    .preview-wrapper { width:100%; height:520px; overflow:hidden; background:#f4f7f9; border-radius:.5rem; position:relative; border:1px solid #dce5ec; }
+    .preview-content { position:absolute; top:0; left:0; width:768px; transform-origin:top left; pointer-events:none; background:#f4f7f9; }
+
+    /* TOC */
+    .toc-link { display:flex; align-items:center; gap:.5rem; padding:.4rem .6rem; border-radius:.4rem; font-size:.75rem; font-weight:600; color:#475569; transition:all .15s; }
+    .toc-link:hover { background:#eaf7f9; color:#1f7a96; }
+    .toc-link.active { background:#eaf7f9; color:#1f7a96; font-weight:700; }
+
+    /* Animazione banner */
+    @keyframes slideDown { from { opacity:0; transform:translateY(-8px); } to { opacity:1; transform:translateY(0); } }
+    .banner-anim { animation:slideDown .3s ease-out; }
   </style>
 </head>
 <body>
 
-<!-- LOGIN -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!-- LOGIN VIEW -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
 <div id="login-view" class="min-h-screen flex items-center justify-center p-4">
   <div class="bg-white rounded-2xl border border-ng-border shadow-xl max-w-md w-full p-6 space-y-4">
     <div class="text-center">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-ng-cyanSoft flex items-center justify-center mb-3">
+        <svg class="w-7 h-7 text-ng-ocean" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+      </div>
       <h1 class="text-2xl font-extrabold text-ng-navy">Redazione</h1>
-      <p class="text-xs text-slate-600 mt-1">Principio Attivo · NextGen</p>
+      <p class="text-xs text-slate-600 mt-1">Principio Attivo · NextGen Chimici Farmaceutici</p>
     </div>
     <form id="login-form" class="space-y-3">
-      <div><label class="lbl" for="email">Email</label><input id="email" type="email" required class="fld" autocomplete="username"></div>
-      <div><label class="lbl" for="password">Password</label><input id="password" type="password" required class="fld" autocomplete="current-password"></div>
+      <div>
+        <label class="lbl" for="email">Email redazione</label>
+        <input id="email" type="email" required class="fld" autocomplete="username" placeholder="nome@nextgenchimicifarmaceutici.it">
+      </div>
+      <div>
+        <label class="lbl" for="password">Password</label>
+        <input id="password" type="password" required class="fld" autocomplete="current-password" placeholder="••••••••">
+      </div>
       <div id="login-error" class="hidden rounded-lg bg-rose-50 border border-rose-200 px-3 py-2 text-xs text-rose-700"></div>
       <button type="submit" class="w-full px-4 py-2.5 rounded-xl bg-ng-ocean hover:bg-ng-cyan text-white font-bold text-sm transition-colors cursor-pointer">Accedi</button>
     </form>
-    <p class="text-xs text-slate-500 text-center">
+    <p class="text-xs text-slate-500 text-center pt-2 border-t border-slate-100">
       <a href="index.html" class="text-ng-ocean hover:underline">← Torna alla newsletter</a>
     </p>
   </div>
 </div>
 
-<!-- EDITOR -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!-- EDITOR VIEW -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
 <div id="editor-view" class="hidden">
-  <div class="sticky top-0 z-40 bg-ng-navy text-white shadow-lg no-print">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-3">
-        <span class="w-2 h-2 rounded-full bg-ng-cyan"></span>
-        <span class="font-bold text-sm">Redazione · Principio Attivo</span>
-        <span id="user-badge" class="text-xs text-emerald-200"></span>
+
+  <!-- TOPBAR -->
+  <header class="sticky top-0 z-40 bg-ng-navy text-white shadow-lg">
+    <div class="max-w-[1600px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="w-2 h-2 rounded-full bg-ng-cyan shrink-0"></span>
+        <span class="font-bold text-sm shrink-0">Redazione</span>
+        <span id="user-badge" class="text-xs text-emerald-200 truncate"></span>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <button id="preview-toggle" type="button" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold cursor-pointer">👁 Anteprima</button>
-        <button id="save-draft-btn" type="button" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold cursor-pointer">💾 Bozza</button>
-        <button id="load-published-btn" type="button" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold cursor-pointer">↻ Ricarica</button>
-        <button id="publish-btn" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer">🚀 Pubblica</button>
-        <button id="logout-btn" type="button" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-rose-200 text-xs font-semibold cursor-pointer">Esci</button>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button id="btn-preview" type="button" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold cursor-pointer" title="Anteprima a schermo intero">👁 Anteprima</button>
+        <button id="btn-history" type="button" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold cursor-pointer" title="Cronologia pubblicazioni">🕐 Storia</button>
+        <button id="btn-reload" type="button" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold cursor-pointer" title="Ricarica da online (scarta modifiche)">↻ Da online</button>
+        <button id="btn-save-draft" type="button" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold cursor-pointer" title="Salva bozza condivisa col team">💾 Bozza team</button>
+        <button id="btn-publish" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">🚀 Pubblica</button>
+        <button id="btn-logout" type="button" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-rose-200 text-xs font-semibold cursor-pointer">Esci</button>
       </div>
+    </div>
+
+    <!-- STATUS STRIP -->
+    <div id="status-strip" class="bg-ng-navyLight text-[11px] text-slate-200 px-4 py-1.5 border-t border-ng-navyLight">
+      <div class="max-w-[1600px] mx-auto flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span><span class="text-slate-400">Online:</span> <span id="status-published">caricamento…</span></span>
+        <span><span class="text-slate-400">Bozza team:</span> <span id="status-draft">—</span></span>
+        <span><span class="text-slate-400">Modifiche locali:</span> <span id="status-local">—</span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- BANNER: fonte contenuto caricato -->
+  <div id="source-banner" class="hidden banner-anim px-4 py-3 text-sm border-b">
+    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span id="source-icon" class="text-lg">ℹ️</span>
+        <span id="source-text" class="font-medium"></span>
+      </div>
+      <button id="source-dismiss" type="button" class="text-xs font-semibold underline cursor-pointer">Chiudi</button>
     </div>
   </div>
 
-  <main class="max-w-5xl mx-auto px-4 py-8 space-y-6">
-    <p class="text-sm text-slate-600 bg-white rounded-xl border border-ng-border p-4">
-      Modifica i campi qui sotto. La struttura della newsletter rimane identica: cambia solo il contenuto.
-      Premi <strong>Anteprima</strong> per vedere come apparirà, <strong>Pubblica</strong> per aggiornare il sito per tutti.
-      Le bozze si salvano solo sul tuo browser (utile se chiudi per sbaglio).
-    </p>
-
-    <!-- META -->
-    <section class="bg-white rounded-2xl border border-ng-border p-6 space-y-4">
-      <h2 class="text-lg font-extrabold text-ng-navy">📅 Numero</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div><label class="lbl" for="f-meta-num">Numero</label><input id="f-meta-num" class="fld" placeholder="01"></div>
-        <div><label class="lbl" for="f-meta-date">Data / mese</label><input id="f-meta-date" class="fld" placeholder="Dicembre 2026"></div>
-        <div><label class="lbl" for="f-meta-time">Tempo lettura</label><input id="f-meta-time" class="fld" placeholder="3 min"></div>
+  <!-- BANNER: conflitto -->
+  <div id="conflict-banner" class="hidden banner-anim bg-amber-50 border-b border-amber-300 px-4 py-3 text-sm">
+    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-amber-900">
+        <span class="text-lg">⚠️</span>
+        <span id="conflict-text" class="font-medium"></span>
       </div>
-    </section>
+      <button id="conflict-reload" type="button" class="px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold cursor-pointer">Ricarica da online</button>
+    </div>
+  </div>
 
-    <!-- HEADER -->
-    <section class="bg-white rounded-2xl border border-ng-border p-6 space-y-4">
-      <h2 class="text-lg font-extrabold text-ng-navy">🏷️ Testata</h2>
-      <div class="grid grid-cols-1 gap-3">
-        <div><label class="lbl" for="f-header-tagline">Tagline</label><input id="f-header-tagline" class="fld"></div>
-        <div><label class="lbl" for="f-header-title">Titolo</label><input id="f-header-title" class="fld"></div>
-        <div><label class="lbl" for="f-header-subtitle">Sottotitolo</label><input id="f-header-subtitle" class="fld"></div>
-        <div><label class="lbl" for="f-header-linkedin">URL LinkedIn</label><input id="f-header-linkedin" class="fld" type="url"></div>
-      </div>
-    </section>
+  <!-- MAIN LAYOUT -->
+  <div class="max-w-[1600px] mx-auto px-4 py-6 flex gap-6">
 
-    <!-- INTRO -->
-    <section class="bg-white rounded-2xl border border-ng-border p-6 space-y-4">
-      <h2 class="text-lg font-extrabold text-ng-navy">👋 Saluto editoriale</h2>
-      <div>
-        <label class="lbl" for="f-intro">Testo introduttivo (supporta HTML: &lt;strong&gt;, &lt;em&gt;)</label>
-        <textarea id="f-intro" rows="4" class="fld"></textarea>
-      </div>
-    </section>
+    <!-- SIDEBAR TOC (desktop) -->
+    <aside class="hidden lg:block w-52 shrink-0">
+      <nav id="toc" class="sticky top-24 space-y-1">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-2 mb-2">Sezioni</div>
+        <a href="#sec-meta"    class="toc-link" data-toc="sec-meta">📅 <span>01 · Numero</span></a>
+        <a href="#sec-header"  class="toc-link" data-toc="sec-header">🏷️ <span>02 · Testata</span></a>
+        <a href="#sec-intro"   class="toc-link" data-toc="sec-intro">👋 <span>03 · Saluto</span></a>
+        <a href="#sec-brief"   class="toc-link" data-toc="sec-brief">📌 <span>04 · In Breve</span></a>
+        <a href="#sec-focus"   class="toc-link" data-toc="sec-focus">🔬 <span>05 · Focus</span></a>
+        <a href="#sec-events"  class="toc-link" data-toc="sec-events">📆 <span>06 · Eventi</span></a>
+        <a href="#sec-jobs"    class="toc-link" data-toc="sec-jobs">💼 <span>07 · Opportunità</span></a>
+        <a href="#sec-footer"  class="toc-link" data-toc="sec-footer">✍️ <span>08 · Firma</span></a>
+      </nav>
+    </aside>
 
-    <!-- BRIEF -->
-    <section class="bg-white rounded-2xl border border-ng-border p-6 space-y-4">
-      <div class="flex items-center justify-between">
-        <h2 class="text-lg font-extrabold text-ng-navy">01. In Breve</h2>
-        <button type="button" id="add-brief-btn" class="px-3 py-1.5 rounded-lg bg-ng-cyanSoft text-ng-ocean text-xs font-bold hover:bg-ng-cyan hover:text-white cursor-pointer">+ Aggiungi punto</button>
-      </div>
-      <div><label class="lbl" for="f-brief-badge">Badge destra (es. "30 sec")</label><input id="f-brief-badge" class="fld"></div>
-      <div id="brief-items" class="space-y-3"></div>
-    </section>
+    <!-- FORM -->
+    <main class="flex-1 min-w-0 space-y-6">
 
-    <!-- FOCUS -->
-    <section class="bg-white rounded-2xl border border-ng-border p-6 space-y-4">
-      <h2 class="text-lg font-extrabold text-ng-navy">02. Focus Ricerca</h2>
-      <div class="grid grid-cols-1 gap-3">
-        <div><label class="lbl" for="f-focus-badge">Badge destra</label><input id="f-focus-badge" class="fld"></div>
-        <div><label class="lbl" for="f-focus-title">Titolo studio</label><input id="f-focus-title" class="fld"></div>
-        <div><label class="lbl" for="f-focus-authors">Autori / affiliazione</label><input id="f-focus-authors" class="fld"></div>
-        <div><label class="lbl" for="f-focus-journal">Journal / anno</label><input id="f-focus-journal" class="fld"></div>
-        <div><label class="lbl" for="f-focus-summary">Riassunto in 3 righe</label><textarea id="f-focus-summary" rows="3" class="fld"></textarea></div>
-        <div><label class="lbl" for="f-focus-comment">Commento NextGen</label><textarea id="f-focus-comment" rows="3" class="fld"></textarea></div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div><label class="lbl" for="f-focus-linktext">Testo link studio</label><input id="f-focus-linktext" class="fld"></div>
-          <div><label class="lbl" for="f-focus-linkurl">URL studio (DOI)</label><input id="f-focus-linkurl" class="fld" type="url"></div>
+      <!-- 01 META -->
+      <section id="sec-meta" class="sec sec-slate scroll-mt-24">
+        <div class="flex items-start gap-3 mb-4">
+          <span class="text-2xl">📅</span>
+          <div class="flex-1">
+            <h2 class="text-base font-extrabold text-ng-navy">01 · Numero</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Appare nella <strong>barra blu in cima</strong> alla newsletter (es. <em>"N. 01 · Dicembre 2026 · Lettura: 3 min"</em>).</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="lbl" for="f-meta-num">Numero</label>
+            <input id="f-meta-num" class="fld" placeholder="01">
+            <div class="hint">Solo numero: 01, 02, 03…</div>
+          </div>
+          <div>
+            <label class="lbl" for="f-meta-date">Data / mese</label>
+            <input id="f-meta-date" class="fld" placeholder="Dicembre 2026">
+            <div class="hint">Mese + anno esteso</div>
+          </div>
+          <div>
+            <label class="lbl" for="f-meta-time">Tempo lettura</label>
+            <input id="f-meta-time" class="fld" placeholder="3 min">
+            <div class="hint">Minuti stimati</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 HEADER -->
+      <section id="sec-header" class="sec sec-ocean scroll-mt-24">
+        <div class="flex items-start gap-3 mb-4">
+          <span class="text-2xl">🏷️</span>
+          <div class="flex-1">
+            <h2 class="text-base font-extrabold text-ng-navy">02 · Testata</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Il blocco con <strong>logo + titolo</strong> che i lettori vedono appena aprono la newsletter.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 gap-3">
+          <div>
+            <label class="lbl" for="f-header-tagline">Tagline (badge azzurro)</label>
+            <input id="f-header-tagline" class="fld" placeholder="La newsletter di NextGen">
+          </div>
+          <div>
+            <label class="lbl" for="f-header-title">Titolo principale (h1)</label>
+            <input id="f-header-title" class="fld" placeholder="Principio Attivo">
+            <div class="hint">Il titolo grande che appare a destra del logo</div>
+          </div>
+          <div>
+            <label class="lbl" for="f-header-subtitle">Sottotitolo</label>
+            <input id="f-header-subtitle" class="fld" placeholder="Idee, studi italiani e opportunità per chi fa ricerca oggi.">
+          </div>
+          <div>
+            <label class="lbl" for="f-header-linkedin">URL pagina LinkedIn</label>
+            <input id="f-header-linkedin" class="fld" type="url" placeholder="https://www.linkedin.com/company/nextgen-chimici-farmaceutici">
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 INTRO -->
+      <section id="sec-intro" class="sec sec-slate scroll-mt-24">
+        <div class="flex items-start gap-3 mb-4">
+          <span class="text-2xl">👋</span>
+          <div class="flex-1">
+            <h2 class="text-base font-extrabold text-ng-navy">03 · Saluto editoriale</h2>
+            <p class="text-xs text-slate-500 mt-0.5">La <strong>card bianca di apertura</strong> con il messaggio "Ciao collega…". Appare sopra "01. In Breve".</p>
+          </div>
+        </div>
+        <div>
+          <label class="lbl" for="f-intro">Testo introduttivo</label>
+          <textarea id="f-intro" rows="4" class="fld" placeholder="Ciao collega, benvenuta/o in Principio Attivo — il nostro appuntamento mensile…"></textarea>
+          <div class="hint">Puoi usare HTML: &lt;strong&gt;grassetto&lt;/strong&gt;, &lt;em&gt;corsivo&lt;/em&gt;, &lt;a href="..."&gt;link&lt;/a&gt;</div>
+        </div>
+      </section>
+
+      <!-- 04 BRIEF -->
+      <section id="sec-brief" class="sec sec-cyan scroll-mt-24">
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div class="flex items-start gap-3">
+            <span class="text-2xl">📌</span>
+            <div>
+              <h2 class="text-base font-extrabold text-ng-navy">04 · In Breve</h2>
+              <p class="text-xs text-slate-600 mt-0.5">I <strong>3 punti chiave</strong> in una card azzurra. Ideale per far capire il numero in 30 secondi.</p>
+            </div>
+          </div>
+          <button type="button" id="add-brief-btn" class="px-3 py-1.5 rounded-lg bg-white text-ng-ocean text-xs font-bold hover:bg-ng-ocean hover:text-white border border-ng-cyan/40 cursor-pointer shrink-0">+ Aggiungi punto</button>
+        </div>
+        <div class="mb-3">
+          <label class="lbl" for="f-brief-badge">Badge tempo lettura (angolo destro)</label>
+          <input id="f-brief-badge" class="fld" placeholder="30 sec">
+        </div>
+        <div id="brief-items" class="space-y-3"></div>
+      </section>
+
+      <!-- 05 FOCUS -->
+      <section id="sec-focus" class="sec sec-ocean scroll-mt-24">
+        <div class="flex items-start gap-3 mb-4">
+          <span class="text-2xl">🔬</span>
+          <div class="flex-1">
+            <h2 class="text-base font-extrabold text-ng-navy">05 · Focus Ricerca</h2>
+            <p class="text-xs text-slate-500 mt-0.5">La <strong>card dello studio del mese</strong>. La più corposa: titolo, autori, riassunto, commento.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="lbl" for="f-focus-title">Titolo studio</label>
+              <input id="f-focus-title" class="fld" placeholder="Progettazione razionale di nuovi degradatori selettivi (PROTAC) di chinasi">
+            </div>
+            <div>
+              <label class="lbl" for="f-focus-badge">Badge destro</label>
+              <input id="f-focus-badge" class="fld" placeholder="Studio italiano del mese">
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="lbl" for="f-focus-authors">Autori / affiliazione</label>
+              <input id="f-focus-authors" class="fld" placeholder="Gruppo di Chimica Farmaceutica, Università di Padova">
+            </div>
+            <div>
+              <label class="lbl" for="f-focus-journal">Journal / anno</label>
+              <input id="f-focus-journal" class="fld" placeholder="Journal of Medicinal Chemistry, 2026">
+            </div>
+          </div>
+          <div>
+            <label class="lbl" for="f-focus-summary">Riassunto in 3 righe <span class="text-rose-600">*</span></label>
+            <textarea id="f-focus-summary" rows="3" class="fld" placeholder="Spiega in 3 frasi: qual era il problema, che strategia hanno usato, che risultato hanno ottenuto."></textarea>
+          </div>
+          <div>
+            <label class="lbl" for="f-focus-comment">Commento NextGen ("Perché ci piace")</label>
+            <textarea id="f-focus-comment" rows="3" class="fld" placeholder="Il commento breve del team sul valore dello studio. Di solito 2-3 frasi."></textarea>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="lbl" for="f-focus-linktext">Testo link studio</label>
+              <input id="f-focus-linktext" class="fld" placeholder="Leggi lo studio completo (DOI)">
+            </div>
+            <div>
+              <label class="lbl" for="f-focus-linkurl">URL studio (DOI)</label>
+              <input id="f-focus-linkurl" class="fld" type="url" placeholder="https://doi.org/10.1021/...">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 EVENTS -->
+      <section id="sec-events" class="sec sec-navy scroll-mt-24">
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div class="flex items-start gap-3">
+            <span class="text-2xl">📆</span>
+            <div>
+              <h2 class="text-base font-extrabold text-ng-navy">06 · Eventi &amp; Scadenze</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Lista di appuntamenti con <strong>data, titolo, descrizione</strong> e bottone "Salva (.ics)" per il calendario.</p>
+            </div>
+          </div>
+          <button type="button" id="add-event-btn" class="px-3 py-1.5 rounded-lg bg-ng-cyanSoft text-ng-ocean text-xs font-bold hover:bg-ng-ocean hover:text-white cursor-pointer shrink-0">+ Aggiungi evento</button>
+        </div>
+        <div class="grid grid-cols-1 gap-3 mb-4">
+          <div>
+            <label class="lbl" for="f-events-title">Titolo sezione</label>
+            <input id="f-events-title" class="fld" placeholder="Tre appuntamenti da segnare in agenda">
+          </div>
+          <div>
+            <label class="lbl" for="f-events-subtitle">Sottotitolo</label>
+            <input id="f-events-subtitle" class="fld" placeholder="Niente elenchi infiniti: solo le date che contano davvero.">
+          </div>
+        </div>
+        <div id="event-items" class="space-y-3"></div>
+      </section>
+
+      <!-- 07 JOBS -->
+      <section id="sec-jobs" class="sec sec-ocean scroll-mt-24">
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div class="flex items-start gap-3">
+            <span class="text-2xl">💼</span>
+            <div>
+              <h2 class="text-base font-extrabold text-ng-navy">07 · Opportunità</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Le <strong>schede in griglia a 2 colonne</strong>: bandi, posizioni, travel grant. Appaiono in fondo alla newsletter.</p>
+            </div>
+          </div>
+          <button type="button" id="add-job-btn" class="px-3 py-1.5 rounded-lg bg-ng-cyanSoft text-ng-ocean text-xs font-bold hover:bg-ng-ocean hover:text-white cursor-pointer shrink-0">+ Aggiungi opportunità</button>
+        </div>
+        <div class="mb-4">
+          <label class="lbl" for="f-jobs-title">Titolo sezione</label>
+          <input id="f-jobs-title" class="fld" placeholder="Due opportunità concrete questo mese">
+        </div>
+        <div id="job-items" class="space-y-3"></div>
+      </section>
+
+      <!-- 08 FOOTER -->
+      <section id="sec-footer" class="sec sec-slate scroll-mt-24">
+        <div class="flex items-start gap-3 mb-4">
+          <span class="text-2xl">✍️</span>
+          <div class="flex-1">
+            <h2 class="text-base font-extrabold text-ng-navy">08 · Firma</h2>
+            <p class="text-xs text-slate-500 mt-0.5">La <strong>firma del team</strong> e il footer che chiude la newsletter.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 gap-3">
+          <div>
+            <label class="lbl" for="f-footer-signature">Firma</label>
+            <input id="f-footer-signature" class="fld" placeholder="A presto, il team di NextGen Chimici Farmaceutici">
+          </div>
+          <div>
+            <label class="lbl" for="f-footer-note">Nota finale</label>
+            <input id="f-footer-note" class="fld" placeholder="Hai appena pubblicato un articolo con il tuo gruppo italiano? Scrivici!">
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- STICKY PREVIEW (xl) -->
+    <aside class="hidden xl:block w-[420px] shrink-0">
+      <div class="sticky top-24 space-y-3">
+        <div class="bg-white rounded-2xl border border-ng-border p-3">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-ng-navy">👁 Anteprima live</span>
+            <button id="mini-preview-open" type="button" class="text-[11px] text-ng-ocean hover:underline font-semibold cursor-pointer">Apri intera →</button>
+          </div>
+          <div class="preview-wrapper">
+            <div id="mini-preview" class="preview-content"></div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-ng-border p-3 text-[11px] space-y-1">
+          <div class="font-bold text-ng-navy mb-1">Riepilogo contenuto</div>
+          <div class="flex justify-between"><span class="text-slate-500">In Breve:</span> <span id="stat-brief" class="font-semibold">0</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Eventi:</span> <span id="stat-events" class="font-semibold">0</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Opportunità:</span> <span id="stat-jobs" class="font-semibold">0</span></div>
         </div>
       </div>
-    </section>
+    </aside>
 
-    <!-- EVENTS -->
-    <section class="bg-white rounded-2xl border border-ng-border p-6 space-y-4">
-      <div class="flex items-center justify-between">
-        <h2 class="text-lg font-extrabold text-ng-navy">03. Eventi</h2>
-        <button type="button" id="add-event-btn" class="px-3 py-1.5 rounded-lg bg-ng-cyanSoft text-ng-ocean text-xs font-bold hover:bg-ng-cyan hover:text-white cursor-pointer">+ Aggiungi evento</button>
-      </div>
-      <div class="grid grid-cols-1 gap-3">
-        <div><label class="lbl" for="f-events-title">Titolo sezione</label><input id="f-events-title" class="fld"></div>
-        <div><label class="lbl" for="f-events-subtitle">Sottotitolo</label><input id="f-events-subtitle" class="fld"></div>
-      </div>
-      <div id="event-items" class="space-y-3"></div>
-    </section>
-
-    <!-- JOBS -->
-    <section class="bg-white rounded-2xl border border-ng-border p-6 space-y-4">
-      <div class="flex items-center justify-between">
-        <h2 class="text-lg font-extrabold text-ng-navy">04. Opportunità</h2>
-        <button type="button" id="add-job-btn" class="px-3 py-1.5 rounded-lg bg-ng-cyanSoft text-ng-ocean text-xs font-bold hover:bg-ng-cyan hover:text-white cursor-pointer">+ Aggiungi opportunità</button>
-      </div>
-      <div><label class="lbl" for="f-jobs-title">Titolo sezione</label><input id="f-jobs-title" class="fld"></div>
-      <div id="job-items" class="space-y-3"></div>
-    </section>
-
-    <!-- FOOTER -->
-    <section class="bg-white rounded-2xl border border-ng-border p-6 space-y-4">
-      <h2 class="text-lg font-extrabold text-ng-navy">✍️ Firma</h2>
-      <div class="grid grid-cols-1 gap-3">
-        <div><label class="lbl" for="f-footer-signature">Firma</label><input id="f-footer-signature" class="fld"></div>
-        <div><label class="lbl" for="f-footer-note">Nota</label><input id="f-footer-note" class="fld"></div>
-      </div>
-    </section>
-  </main>
+  </div>
 </div>
 
-<!-- PREVIEW MODAL -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!-- MODAL: PREVIEW FULLSCREEN -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
 <div id="preview-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
-  <div class="bg-white rounded-2xl border border-ng-border shadow-2xl w-full max-w-3xl max-h-[92vh] flex flex-col">
+  <div class="bg-white rounded-2xl border border-ng-border shadow-2xl w-full max-w-4xl max-h-[92vh] flex flex-col">
     <div class="flex items-center justify-between border-b border-slate-100 p-4">
-      <h3 class="text-base font-extrabold text-ng-navy">Anteprima</h3>
-      <button id="preview-close" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 text-xs font-semibold cursor-pointer">Chiudi</button>
+      <h3 class="text-base font-extrabold text-ng-navy">Anteprima newsletter</h3>
+      <button id="preview-close" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 text-xs font-semibold cursor-pointer">Chiudi (Esc)</button>
     </div>
-    <div id="preview-body" class="overflow-y-auto p-4 bg-ng-bg space-y-6"></div>
+    <div id="preview-body" class="overflow-y-auto p-4 bg-ng-bg"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!-- MODAL: PUBLISH CONFIRM -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<div id="publish-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl border border-ng-border shadow-2xl w-full max-w-md p-6 space-y-4">
+    <div class="text-center">
+      <div class="w-12 h-12 mx-auto rounded-full bg-emerald-100 flex items-center justify-center mb-3">
+        <span class="text-2xl">🚀</span>
+      </div>
+      <h3 class="text-lg font-extrabold text-ng-navy">Pubblicare online?</h3>
+      <p class="text-xs text-slate-600 mt-1">Il contenuto sarà visibile <strong>subito</strong> a tutti i lettori.</p>
+    </div>
+    <div class="rounded-xl bg-ng-bg border border-ng-border p-3 text-xs space-y-1">
+      <div class="font-bold text-ng-navy mb-1.5">Cosa stai per pubblicare:</div>
+      <div id="publish-summary" class="space-y-1 text-slate-600"></div>
+    </div>
+    <div id="publish-warning" class="hidden rounded-xl bg-amber-50 border border-amber-300 p-3 text-xs text-amber-900">
+      <strong>⚠️ Attenzione:</strong> <span id="publish-warning-text"></span>
+    </div>
+    <div class="flex gap-2 pt-2">
+      <button id="publish-cancel" type="button" class="flex-1 px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 border border-slate-200 cursor-pointer">Annulla</button>
+      <button id="publish-confirm" type="button" class="flex-1 px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer">Sì, pubblica</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!-- MODAL: HISTORY -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<div id="history-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl border border-ng-border shadow-2xl w-full max-w-2xl max-h-[92vh] flex flex-col">
+    <div class="flex items-center justify-between border-b border-slate-100 p-4">
+      <div>
+        <h3 class="text-base font-extrabold text-ng-navy">🕐 Cronologia pubblicazioni</h3>
+        <p class="text-xs text-slate-500 mt-0.5">Le ultime versioni pubblicate. Puoi ripristinarne una come base per una nuova modifica.</p>
+      </div>
+      <button id="history-close" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 text-xs font-semibold cursor-pointer">Chiudi</button>
+    </div>
+    <div id="history-body" class="overflow-y-auto p-4 space-y-2"></div>
   </div>
 </div>
 
@@ -192,23 +464,61 @@
     "databaseURL": "https://ngcf-newsletter-default-rtdb.europe-west1.firebasedatabase.app",
     "projectId": "ngcf-newsletter"
   };
-  const DRAFT_KEY = 'ngcf_draft_v1';
+  const DRAFT_KEY = 'ngcf_draft_v2';
 
   if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
 
   // ═══════════════════════════════════════════════════════════════════════
-  // TOAST
+  // UTILS
   // ═══════════════════════════════════════════════════════════════════════
   function toast(msg, tipo = 'ok') {
     const c = document.getElementById('toast-container');
     const t = document.createElement('div');
-    const cls = tipo === 'err' ? 'bg-rose-600 border-rose-500' : 'bg-ng-navy border-ng-ocean';
+    const cls = tipo === 'err' ? 'bg-rose-600 border-rose-500' : (tipo === 'warn' ? 'bg-amber-600 border-amber-500' : 'bg-ng-navy border-ng-ocean');
     t.className = `pointer-events-auto flex items-center gap-2 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg border ${cls} transition-all duration-300 opacity-0 translate-y-2`;
-    t.innerHTML = `<span class="font-bold">${tipo === 'err' ? '✕' : '✓'}</span><span>${msg}</span>`;
+    t.innerHTML = `<span class="font-bold">${tipo === 'err' ? '✕' : (tipo === 'warn' ? '⚠' : '✓')}</span><span>${msg}</span>`;
     c.appendChild(t);
     requestAnimationFrame(() => t.classList.remove('opacity-0', 'translate-y-2'));
     setTimeout(() => { t.classList.add('opacity-0', 'translate-y-2'); setTimeout(() => t.remove(), 300); }, 3000);
   }
+
+  function esc(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function escAttr(s) {
+    return String(s || '').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  function formatTime(ms) {
+    if (!ms) return '—';
+    const d = new Date(ms);
+    const now = Date.now();
+    const diffMin = Math.round((now - ms) / 60000);
+    if (diffMin < 1) return 'adesso';
+    if (diffMin < 60) return `${diffMin} min fa`;
+    if (diffMin < 1440) return `${Math.round(diffMin/60)}h fa`;
+    return d.toLocaleString('it-IT', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
+  }
+
+  // ═══════════════════════════════════════════════════════════════════════
+  // STATE
+  // ═══════════════════════════════════════════════════════════════════════
+  const state = {
+    meta: { number: '', date: '', readingTime: '' },
+    header: { tagline: '', title: '', subtitle: '', linkedinUrl: '' },
+    intro: '',
+    brief: { badge: '', items: [] },
+    focus: { badge: '', title: '', authors: '', journal: '', summary: '', comment: '', linkText: '', linkUrl: '' },
+    events: { title: '', subtitle: '', items: [] },
+    jobs: { title: '', items: [] },
+    footer: { signature: '', note: '' }
+  };
+
+  // Metadati della sessione
+  let loadedPublishedAt = null;   // timestamp ultimo publish caricato
+  let loadedSource = null;        // 'local' | 'draft' | 'published' | 'empty'
+  let dirty = false;              // modifiche non salvate
+  let lastLocalSaveAt = null;
+  let publishPending = false;
 
   // ═══════════════════════════════════════════════════════════════════════
   // AUTH
@@ -230,7 +540,8 @@
     }
   });
 
-  document.getElementById('logout-btn').addEventListener('click', async () => {
+  document.getElementById('btn-logout').addEventListener('click', async () => {
+    if (dirty && !confirm('Hai modifiche non pubblicate. Uscire comunque?')) return;
     await firebase.auth().signOut();
   });
 
@@ -244,124 +555,158 @@
   });
 
   // ═══════════════════════════════════════════════════════════════════════
-  // STATE
+  // LOAD CONTENT
   // ═══════════════════════════════════════════════════════════════════════
-  const state = {
-    meta: { number: '', date: '', readingTime: '' },
-    header: { tagline: '', title: '', subtitle: '', linkedinUrl: '' },
-    intro: '',
-    brief: { badge: '', items: [] },
-    focus: { badge: '', title: '', authors: '', journal: '', summary: '', comment: '', linkText: '', linkUrl: '' },
-    events: { title: '', subtitle: '', items: [] },
-    jobs: { title: '', items: [] },
-    footer: { signature: '', note: '' }
-  };
+  async function loadContent() {
+    showSourceBanner(null);
 
-  function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    // 1) Published da Firebase (sempre caricato per reference)
+    let publishedData = null;
+    try {
+      const snap = await firebase.database().ref('newsletter').once('value');
+      publishedData = snap.val();
+      if (publishedData) {
+        loadedPublishedAt = publishedData.publishedAt || null;
+        document.getElementById('status-published').textContent =
+          (publishedData.updatedAt || '—') + (publishedData.author ? ` · ${publishedData.author}` : '');
+      } else {
+        document.getElementById('status-published').textContent = 'mai pubblicato';
+      }
+    } catch (e) {
+      document.getElementById('status-published').textContent = 'errore lettura';
+    }
 
-  // ═══════════════════════════════════════════════════════════════════════
-  // DYNAMIC LISTS
-  // ═══════════════════════════════════════════════════════════════════════
-  function renderBriefItems() {
-    const c = document.getElementById('brief-items');
-    c.innerHTML = '';
-    state.brief.items.forEach((it, i) => {
-      const d = document.createElement('div');
-      d.className = 'rounded-xl border border-ng-border bg-ng-bg p-3 space-y-2';
-      d.innerHTML = `
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold text-slate-500">Punto ${i+1}</span>
-          <button type="button" class="text-xs text-rose-600 font-semibold cursor-pointer" data-del-brief="${i}">Rimuovi</button>
-        </div>
-        <div><label class="lbl">Lead (es. "Ricerca Made in Italy:")</label><input class="fld" data-brief-lead="${i}" value="${esc(it.lead)}"></div>
-        <div><label class="lbl">Testo</label><textarea class="fld" rows="2" data-brief-text="${i}">${esc(it.text)}</textarea></div>
-      `;
-      c.appendChild(d);
-    });
-    c.querySelectorAll('[data-del-brief]').forEach(b => b.onclick = () => { state.brief.items.splice(+b.dataset.delBrief, 1); renderBriefItems(); });
-    c.querySelectorAll('[data-brief-lead]').forEach(el => el.oninput = () => { state.brief.items[+el.dataset.briefLead].lead = el.value; });
-    c.querySelectorAll('[data-brief-text]').forEach(el => el.oninput = () => { state.brief.items[+el.dataset.briefText].text = el.value; });
+    // 2) Draft team da Firebase
+    let draftData = null;
+    try {
+      const snap = await firebase.database().ref('newsletter_draft').once('value');
+      draftData = snap.val();
+      if (draftData) {
+        document.getElementById('status-draft').textContent =
+          `${formatTime(draftData.savedAt)} · ${draftData.savedBy || '?'}`;
+      } else {
+        document.getElementById('status-draft').textContent = '—';
+      }
+    } catch (e) {
+      document.getElementById('status-draft').textContent = 'errore';
+    }
+
+    // 3) Draft locale
+    let localDraft = null;
+    try {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (p && p._savedAt) localDraft = p;
+      }
+    } catch (e) {}
+    document.getElementById('status-local').textContent = localDraft
+      ? formatTime(localDraft._savedAt)
+      : '—';
+
+    // 4) Scegli la sorgente più recente (local > draft > published > empty)
+    const localAt = localDraft?._savedAt || 0;
+    const draftAt = draftData?.savedAt || 0;
+    const publishedAt = publishedData?.publishedAt || 0;
+
+    let chosen = 'empty', chosenData = null, chosenAt = 0;
+    if (localDraft && localAt > 0) { chosen = 'local'; chosenData = localDraft; chosenAt = localAt; }
+    if (draftData && draftAt > chosenAt) { chosen = 'draft'; chosenData = draftData.content; chosenAt = draftAt; }
+    if (publishedData && publishedAt > chosenAt && publishedData.content) {
+      chosen = 'published'; chosenData = publishedData.content; chosenAt = publishedAt;
+    }
+
+    // Carica
+    if (chosenData) {
+      Object.assign(state, normalizeState(chosenData));
+    }
+
+    dirty = false;
+    loadedSource = chosen;
+    applyStateToUI();
+    updatePreview();
+    updateStatusStrip();
+
+    // Banner sorgente
+    if (chosen === 'local') {
+      showSourceBanner('local', `Stai modificando una <strong>bozza locale</strong> salvata ${formatTime(chosenAt)}. Non è ancora visibile agli altri.`);
+    } else if (chosen === 'draft') {
+      showSourceBanner('draft', `Stai modificando una <strong>bozza condivisa col team</strong>, salvata da ${draftData.savedBy} ${formatTime(chosenAt)}.`);
+    } else if (chosen === 'published') {
+      showSourceBanner('published', `Stai modificando il contenuto <strong>attualmente online</strong> (${formatTime(chosenAt)}). Ricorda: le modifiche non sono visibili finché non premi Pubblica.`);
+    } else {
+      showSourceBanner('empty', `Nessun contenuto trovato online: <strong>stai partendo da zero</strong>. Compila i campi e pubblica.`);
+    }
   }
 
-  function renderEventItems() {
-    const c = document.getElementById('event-items');
-    c.innerHTML = '';
-    state.events.items.forEach((it, i) => {
-      const d = document.createElement('div');
-      d.className = 'rounded-xl border border-ng-border bg-ng-bg p-4 space-y-3';
-      d.innerHTML = `
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold text-slate-500">Evento ${i+1}</span>
-          <button type="button" class="text-xs text-rose-600 font-semibold cursor-pointer" data-del-event="${i}">Rimuovi</button>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div><label class="lbl">Data visualizzata (es. "31 Gen 2027")</label><input class="fld" data-event-datelabel="${i}" value="${esc(it.dateLabel)}"></div>
-          <div><label class="lbl">Data .ics (YYYYMMDD)</label><input class="fld" data-event-dateics="${i}" value="${esc(it.dateIcs)}" placeholder="20270131"></div>
-        </div>
-        <div><label class="lbl">Titolo</label><input class="fld" data-event-title="${i}" value="${esc(it.title)}"></div>
-        <div><label class="lbl">Descrizione breve</label><textarea class="fld" rows="2" data-event-desc="${i}">${esc(it.description)}</textarea></div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div><label class="lbl">Durata .ics (giorni)</label><input type="number" min="1" max="30" class="fld" data-event-days="${i}" value="${it.icsDays || 1}"></div>
-          <div><label class="lbl">Luogo .ics</label><input class="fld" data-event-location="${i}" value="${esc(it.icsLocation)}"></div>
-        </div>
-        <div><label class="lbl">Descrizione .ics</label><textarea class="fld" rows="2" data-event-icsdesc="${i}">${esc(it.icsDesc)}</textarea></div>
-      `;
-      c.appendChild(d);
-    });
-    const map = { 'event-datelabel':'dateLabel', 'event-dateics':'dateIcs', 'event-title':'title', 'event-desc':'description', 'event-days':'icsDays', 'event-location':'icsLocation', 'event-icsdesc':'icsDesc' };
-    Object.entries(map).forEach(([attr, key]) => {
-      c.querySelectorAll(`[data-${attr}]`).forEach(el => el.oninput = () => {
-        const idx = +el.getAttribute(`data-${attr}`);
-        state.events.items[idx][key] = el.type === 'number' ? +el.value : el.value;
-      });
-    });
-    c.querySelectorAll('[data-del-event]').forEach(b => b.onclick = () => { state.events.items.splice(+b.dataset.delEvent, 1); renderEventItems(); });
+  function normalizeState(s) {
+    const out = JSON.parse(JSON.stringify(state));
+    if (s.meta) Object.assign(out.meta, s.meta);
+    if (s.header) Object.assign(out.header, s.header);
+    if (typeof s.intro === 'string') out.intro = s.intro;
+    if (s.brief) { out.brief.badge = s.brief.badge || ''; out.brief.items = s.brief.items || []; }
+    if (s.focus) Object.assign(out.focus, s.focus);
+    if (s.events) { out.events.title = s.events.title || ''; out.events.subtitle = s.events.subtitle || ''; out.events.items = s.events.items || []; }
+    if (s.jobs) { out.jobs.title = s.jobs.title || ''; out.jobs.items = s.jobs.items || []; }
+    if (s.footer) Object.assign(out.footer, s.footer);
+    return out;
   }
 
-  function renderJobItems() {
-    const c = document.getElementById('job-items');
-    c.innerHTML = '';
-    state.jobs.items.forEach((it, i) => {
-      const d = document.createElement('div');
-      d.className = 'rounded-xl border border-ng-border bg-ng-bg p-4 space-y-3';
-      d.innerHTML = `
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold text-slate-500">Opportunità ${i+1}</span>
-          <button type="button" class="text-xs text-rose-600 font-semibold cursor-pointer" data-del-job="${i}">Rimuovi</button>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div><label class="lbl">Badge</label><input class="fld" data-job-badge="${i}" value="${esc(it.badge)}"></div>
-          <div><label class="lbl">Colore badge</label>
-            <select class="fld" data-job-color="${i}">
-              <option value="navy" ${it.badgeColor==='navy'?'selected':''}>Navy</option>
-              <option value="ocean" ${it.badgeColor==='ocean'?'selected':''}>Ocean</option>
-              <option value="cyan" ${it.badgeColor==='cyan'?'selected':''}>Cyan</option>
-              <option value="amber" ${it.badgeColor==='amber'?'selected':''}>Amber</option>
-            </select>
-          </div>
-        </div>
-        <div><label class="lbl">Scadenza / luogo</label><input class="fld" data-job-deadline="${i}" value="${esc(it.deadline)}"></div>
-        <div><label class="lbl">Titolo</label><input class="fld" data-job-title="${i}" value="${esc(it.title)}"></div>
-        <div><label class="lbl">Descrizione</label><textarea class="fld" rows="2" data-job-desc="${i}">${esc(it.description)}</textarea></div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div><label class="lbl">Testo link</label><input class="fld" data-job-linktext="${i}" value="${esc(it.linkText)}"></div>
-          <div><label class="lbl">URL link</label><input class="fld" type="url" data-job-linkurl="${i}" value="${esc(it.linkUrl)}"></div>
-        </div>
-      `;
-      c.appendChild(d);
-    });
-    const map = { 'job-badge':'badge', 'job-color':'badgeColor', 'job-deadline':'deadline', 'job-title':'title', 'job-desc':'description', 'job-linktext':'linkText', 'job-linkurl':'linkUrl' };
-    Object.entries(map).forEach(([attr, key]) => {
-      c.querySelectorAll(`[data-${attr}]`).forEach(el => el.oninput = () => {
-        const idx = +el.getAttribute(`data-${attr}`);
-        state.jobs.items[idx][key] = el.value;
-      });
-    });
-    c.querySelectorAll('[data-del-job]').forEach(b => b.onclick = () => { state.jobs.items.splice(+b.dataset.delJob, 1); renderJobItems(); });
+  function showSourceBanner(kind, html) {
+    const b = document.getElementById('source-banner');
+    if (!kind) { b.classList.add('hidden'); return; }
+    b.classList.remove('hidden');
+    b.classList.remove('bg-emerald-50', 'border-emerald-200', 'bg-amber-50', 'border-amber-200', 'bg-slate-50', 'border-slate-200');
+    const icons = { local:'💾', draft:'📝', published:'🌐', empty:'🆕' };
+    const styles = {
+      local: ['bg-amber-50', 'border-amber-200'],
+      draft: ['bg-amber-50', 'border-amber-200'],
+      published: ['bg-emerald-50', 'border-emerald-200'],
+      empty: ['bg-slate-50', 'border-slate-200']
+    };
+    b.classList.add(...(styles[kind] || styles.empty));
+    document.getElementById('source-icon').textContent = icons[kind] || 'ℹ️';
+    document.getElementById('source-text').innerHTML = html;
+  }
+
+  document.getElementById('source-dismiss').onclick = () => showSourceBanner(null);
+
+  function updateStatusStrip() {
+    const strip = document.getElementById('status-local');
+    if (!dirty) {
+      strip.textContent = lastLocalSaveAt ? formatTime(lastLocalSaveAt) : '—';
+      strip.classList.remove('text-amber-300');
+      strip.classList.add('text-slate-200');
+    } else {
+      strip.textContent = 'modifiche non salvate';
+      strip.classList.add('text-amber-300');
+    }
   }
 
   // ═══════════════════════════════════════════════════════════════════════
-  // SIMPLE FIELD BINDINGS
+  // AUTO-SAVE LOCALE
+  // ═══════════════════════════════════════════════════════════════════════
+  function markDirty() {
+    dirty = true;
+    updateStatusStrip();
+    scheduleAutoSave();
+  }
+
+  let autoSaveTimer = null;
+  function scheduleAutoSave() {
+    if (autoSaveTimer) clearTimeout(autoSaveTimer);
+    autoSaveTimer = setTimeout(() => {
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify({ ...state, _savedAt: Date.now() }));
+        lastLocalSaveAt = Date.now();
+        dirty = false;
+        updateStatusStrip();
+      } catch (e) {}
+    }, 1500);
+  }
+
+  // ═══════════════════════════════════════════════════════════════════════
+  // SIMPLE FIELDS
   // ═══════════════════════════════════════════════════════════════════════
   const SIMPLE = [
     ['f-meta-num','meta','number'], ['f-meta-date','meta','date'], ['f-meta-time','meta','readingTime'],
@@ -377,47 +722,197 @@
     ['f-jobs-title','jobs','title'],
     ['f-footer-signature','footer','signature'], ['f-footer-note','footer','note'],
   ];
+
   function bindSimple() {
     SIMPLE.forEach(([id, sec, key]) => {
-      const el = document.getElementById(id); if (!el) return;
-      el.oninput = () => { if (sec==='root') state[key]=el.value; else state[sec][key]=el.value; };
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', () => {
+        if (sec === 'root') state[key] = el.value;
+        else state[sec][key] = el.value;
+        markDirty();
+        schedulePreview();
+      });
     });
   }
+
   function fillSimple() {
     SIMPLE.forEach(([id, sec, key]) => {
-      const el = document.getElementById(id); if (!el) return;
-      el.value = (sec==='root' ? state[key] : state[sec][key]) || '';
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.value = (sec === 'root' ? state[key] : state[sec][key]) || '';
     });
   }
 
   // ═══════════════════════════════════════════════════════════════════════
-  // LOAD / SAVE
+  // DYNAMIC LISTS
   // ═══════════════════════════════════════════════════════════════════════
-  async function loadContent() {
-    // 1) Draft locale
-    try {
-      const draft = localStorage.getItem(DRAFT_KEY);
-      if (draft) {
-        const p = JSON.parse(draft);
-        if (p && p._savedAt) {
-          Object.assign(state, p); delete state._savedAt;
-          applyStateToUI(); toast('Bozza locale caricata.'); return;
-        }
-      }
-    } catch (e) {}
-
-    // 2) Firebase
-    try {
-      const snap = await firebase.database().ref('newsletter/content').once('value');
-      const data = snap.val();
-      if (data) { Object.assign(state, data); applyStateToUI(); toast('Contenuto online caricato.'); return; }
-    } catch (e) {}
-
-    // 3) Fallback: default statico (campi vuoti)
-    applyStateToUI();
-    toast('Nessun contenuto trovato: compila i campi per iniziare.');
+  function renderBriefItems() {
+    const c = document.getElementById('brief-items');
+    c.innerHTML = '';
+    state.brief.items.forEach((it, i) => {
+      const d = document.createElement('div');
+      d.className = 'rounded-xl border border-ng-cyan/30 bg-white p-3 space-y-2';
+      d.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-ng-ocean">Punto ${i+1}</span>
+          <button type="button" class="text-xs text-rose-600 font-semibold cursor-pointer" data-del-brief="${i}">✕ Rimuovi</button>
+        </div>
+        <div>
+          <label class="lbl">Lead (frase breve in grassetto)</label>
+          <input class="fld" data-brief-lead="${i}" value="${escAttr(it.lead)}" placeholder="Ricerca Made in Italy:">
+        </div>
+        <div>
+          <label class="lbl">Testo</label>
+          <textarea class="fld" rows="2" data-brief-text="${i}" placeholder="Il resto della frase, senza ripetere il lead.">${esc(it.text)}</textarea>
+        </div>
+      `;
+      c.appendChild(d);
+    });
+    c.querySelectorAll('[data-del-brief]').forEach(b => b.onclick = () => {
+      state.brief.items.splice(+b.dataset.delBrief, 1);
+      renderBriefItems(); markDirty(); schedulePreview();
+    });
+    c.querySelectorAll('[data-brief-lead]').forEach(el => el.oninput = () => {
+      state.brief.items[+el.dataset.briefLead].lead = el.value;
+      markDirty(); schedulePreview();
+    });
+    c.querySelectorAll('[data-brief-text]').forEach(el => el.oninput = () => {
+      state.brief.items[+el.dataset.briefText].text = el.value;
+      markDirty(); schedulePreview();
+    });
   }
 
+  function renderEventItems() {
+    const c = document.getElementById('event-items');
+    c.innerHTML = '';
+    state.events.items.forEach((it, i) => {
+      const d = document.createElement('div');
+      d.className = 'rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3';
+      d.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-ng-navy">Evento ${i+1}</span>
+          <button type="button" class="text-xs text-rose-600 font-semibold cursor-pointer" data-del-event="${i}">✕ Rimuovi</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="lbl">Data mostrata ai lettori</label>
+            <input class="fld" data-event-datelabel="${i}" value="${escAttr(it.dateLabel)}" placeholder="31 Gen 2027">
+            <div class="hint">Formato libero (es. "31 Gen 2027")</div>
+          </div>
+          <div>
+            <label class="lbl">Data per .ics (calendario)</label>
+            <input class="fld" data-event-dateics="${i}" value="${escAttr(it.dateIcs)}" placeholder="20270131">
+            <div class="hint">Solo YYYYMMDD, es. 31/01/2027 → 20270131</div>
+          </div>
+        </div>
+        <div>
+          <label class="lbl">Titolo evento</label>
+          <input class="fld" data-event-title="${i}" value="${escAttr(it.title)}" placeholder="Scadenza Premi EFMC 2027">
+        </div>
+        <div>
+          <label class="lbl">Descrizione breve (visibile nella newsletter)</label>
+          <textarea class="fld" rows="2" data-event-desc="${i}" placeholder="Candidature online · Riconoscimenti per dottorandi">${esc(it.description)}</textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="lbl">Durata .ics (giorni)</label>
+            <input type="number" min="1" max="30" class="fld" data-event-days="${i}" value="${it.icsDays || 1}">
+          </div>
+          <div>
+            <label class="lbl">Luogo .ics</label>
+            <input class="fld" data-event-location="${i}" value="${escAttr(it.icsLocation)}" placeholder="Edimburgo, Regno Unito">
+          </div>
+        </div>
+        <div>
+          <label class="lbl">Descrizione .ics (nel calendario)</label>
+          <textarea class="fld" rows="2" data-event-icsdesc="${i}" placeholder="Descrizione che apparirà nel calendario.">${esc(it.icsDesc)}</textarea>
+        </div>
+      `;
+      c.appendChild(d);
+    });
+    const map = { 'event-datelabel':'dateLabel', 'event-dateics':'dateIcs', 'event-title':'title', 'event-desc':'description', 'event-days':'icsDays', 'event-location':'icsLocation', 'event-icsdesc':'icsDesc' };
+    Object.entries(map).forEach(([attr, key]) => {
+      c.querySelectorAll(`[data-${attr}]`).forEach(el => el.oninput = () => {
+        const idx = +el.getAttribute(`data-${attr}`);
+        state.events.items[idx][key] = el.type === 'number' ? +el.value : el.value;
+        markDirty(); schedulePreview();
+      });
+    });
+    c.querySelectorAll('[data-del-event]').forEach(b => b.onclick = () => {
+      state.events.items.splice(+b.dataset.delEvent, 1);
+      renderEventItems(); markDirty(); schedulePreview();
+    });
+  }
+
+  function renderJobItems() {
+    const c = document.getElementById('job-items');
+    c.innerHTML = '';
+    state.jobs.items.forEach((it, i) => {
+      const d = document.createElement('div');
+      d.className = 'rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3';
+      d.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-ng-navy">Opportunità ${i+1}</span>
+          <button type="button" class="text-xs text-rose-600 font-semibold cursor-pointer" data-del-job="${i}">✕ Rimuovi</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="lbl">Badge (etichetta)</label>
+            <input class="fld" data-job-badge="${i}" value="${escAttr(it.badge)}" placeholder="Postdoc / Ricerca">
+          </div>
+          <div>
+            <label class="lbl">Colore badge</label>
+            <select class="fld" data-job-color="${i}">
+              <option value="navy" ${it.badgeColor==='navy'?'selected':''}>Navy (scuro)</option>
+              <option value="ocean" ${it.badgeColor==='ocean'?'selected':''}>Ocean (blu)</option>
+              <option value="cyan" ${it.badgeColor==='cyan'?'selected':''}>Cyan (azzurro)</option>
+              <option value="amber" ${it.badgeColor==='amber'?'selected':''}>Amber (arancio)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="lbl">Scadenza / luogo</label>
+          <input class="fld" data-job-deadline="${i}" value="${escAttr(it.deadline)}" placeholder="📍 Italia · Scad. 25 Gen 2027">
+        </div>
+        <div>
+          <label class="lbl">Titolo opportunità</label>
+          <input class="fld" data-job-title="${i}" value="${escAttr(it.title)}" placeholder="Assegno di Ricerca in Sintesi di Piccole Molecole">
+        </div>
+        <div>
+          <label class="lbl">Descrizione</label>
+          <textarea class="fld" rows="2" data-job-desc="${i}" placeholder="Progetto collaborativo su inibitori covalenti reversibili…">${esc(it.description)}</textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="lbl">Testo link</label>
+            <input class="fld" data-job-linktext="${i}" value="${escAttr(it.linkText)}" placeholder="Vai al bando">
+          </div>
+          <div>
+            <label class="lbl">URL link</label>
+            <input class="fld" type="url" data-job-linkurl="${i}" value="${escAttr(it.linkUrl)}" placeholder="https://www.linkedin.com/...">
+          </div>
+        </div>
+      `;
+      c.appendChild(d);
+    });
+    const map = { 'job-badge':'badge', 'job-color':'badgeColor', 'job-deadline':'deadline', 'job-title':'title', 'job-desc':'description', 'job-linktext':'linkText', 'job-linkurl':'linkUrl' };
+    Object.entries(map).forEach(([attr, key]) => {
+      c.querySelectorAll(`[data-${attr}]`).forEach(el => el.oninput = () => {
+        const idx = +el.getAttribute(`data-${attr}`);
+        state.jobs.items[idx][key] = el.value;
+        markDirty(); schedulePreview();
+      });
+    });
+    c.querySelectorAll('[data-del-job]').forEach(b => b.onclick = () => {
+      state.jobs.items.splice(+b.dataset.delJob, 1);
+      renderJobItems(); markDirty(); schedulePreview();
+    });
+  }
+
+  // ═══════════════════════════════════════════════════════════════════════
+  // APPLY STATE TO UI
+  // ═══════════════════════════════════════════════════════════════════════
   function applyStateToUI() {
     if (!state.brief.items) state.brief.items = [];
     if (!state.events.items) state.events.items = [];
@@ -428,27 +923,12 @@
     renderJobItems();
   }
 
-  document.getElementById('add-brief-btn').onclick = () => { state.brief.items.push({ lead:'', text:'' }); renderBriefItems(); };
-  document.getElementById('add-event-btn').onclick = () => { state.events.items.push({ dateLabel:'', dateIcs:'', title:'', description:'', icsDays:1, icsLocation:'', icsDesc:'' }); renderEventItems(); };
-  document.getElementById('add-job-btn').onclick = () => { state.jobs.items.push({ badge:'', badgeColor:'navy', deadline:'', title:'', description:'', linkText:'', linkUrl:'' }); renderJobItems(); };
-
-  document.getElementById('save-draft-btn').onclick = () => {
-    try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ ...state, _savedAt: Date.now() })); toast('Bozza salvata nel browser.'); }
-    catch (e) { toast('Impossibile salvare la bozza.', 'err'); }
-  };
-
-  document.getElementById('load-published-btn').onclick = async () => {
-    if (!confirm('Ricaricare l\'ultima versione online? Perderai le modifiche non pubblicate.')) return;
-    localStorage.removeItem(DRAFT_KEY);
-    await loadContent();
-  };
-
   // ═══════════════════════════════════════════════════════════════════════
-  // TEMPLATE GENERATOR — produce l'HTML che finisce su index.html
+  // TEMPLATE GENERATOR
   // ═══════════════════════════════════════════════════════════════════════
-  function generateHTML() {
+  function generateMainHTML() {
     const s = state;
-    const ea = v => String(v || '').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    const ea = escAttr;
 
     const briefHTML = (s.brief.items || []).map(it => `
       <li class="flex items-start gap-3">
@@ -555,49 +1035,353 @@
         <h2 class="text-xl sm:text-2xl font-bold text-ng-navy tracking-tight">${esc(s.jobs.title)}</h2>
         <div id="jobs-grid" class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">${jobsHTML}</div>
       </section>
+
+      <section class="no-print bg-white rounded-2xl border border-ng-border p-6 sm:p-7 space-y-6">
+        <div class="text-center">
+          <h2 class="text-base sm:text-lg font-bold text-ng-navy">Com'è andato questo numero?</h2>
+          <p class="mt-1 text-xs text-slate-500">Diccelo con un clic.</p>
+          <div class="mt-4 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-2.5">
+            <button type="button" data-reaction="Utile" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-ng-bg hover:bg-ng-cyanSoft text-ng-navy hover:text-ng-ocean border border-ng-border hover:border-ng-cyan cursor-pointer">👍 Utile</button>
+            <button type="button" data-reaction="Troppo lungo" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-ng-bg hover:bg-ng-cyanSoft text-ng-navy hover:text-ng-ocean border border-ng-border hover:border-ng-cyan cursor-pointer">✂️ Troppo lungo</button>
+            <button type="button" data-reaction="Vorrei più focus sui bandi" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-ng-bg hover:bg-ng-cyanSoft text-ng-navy hover:text-ng-ocean border border-ng-border hover:border-ng-cyan cursor-pointer">🎯 Più bandi</button>
+          </div>
+        </div>
+        <div class="pt-5 border-t border-ng-border">
+          <div class="text-xs sm:text-sm text-slate-600">
+            <p class="font-bold text-ng-navy">${esc(s.footer.signature)}</p>
+            <p class="text-xs text-slate-500 mt-0.5">${esc(s.footer.note)}</p>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  function generateFullPreviewHTML() {
+    const s = state;
+    const metaLine = [s.meta.number ? `N. ${s.meta.number}` : '', s.meta.date, s.meta.readingTime ? `Lettura: ${s.meta.readingTime}` : ''].filter(Boolean).join(' · ');
+
+    return `
+      <div class="bg-ng-navy text-slate-200 text-xs px-4 py-2.5 flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-ng-cyan"></span>
+        <span>${esc(metaLine)}</span>
+      </div>
+      <header class="bg-white border-b border-ng-border">
+        <div class="max-w-3xl mx-auto px-4 py-7 flex items-center justify-between gap-6">
+          <div class="flex items-center gap-4">
+            <div class="w-20 h-20 rounded-2xl bg-white border border-ng-border flex items-center justify-center shrink-0">
+              <div class="text-[10px] font-bold text-ng-ocean text-center">LOGO</div>
+            </div>
+            <div>
+              <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-ng-ocean bg-ng-cyanSoft px-2.5 py-1 rounded-full mb-1.5">${esc(s.header.tagline)}</span>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-ng-navy tracking-tight leading-tight">${esc(s.header.title)}</h1>
+              <p class="mt-1 text-xs sm:text-sm text-slate-600 leading-snug">${esc(s.header.subtitle)}</p>
+            </div>
+          </div>
+        </div>
+      </header>
+      <nav class="bg-white border-b border-ng-border">
+        <div class="max-w-3xl mx-auto px-4 flex items-center gap-6 text-sm font-medium text-slate-600">
+          <span class="py-3 border-b-2 border-ng-cyan text-ng-ocean font-bold">01. In Breve</span>
+          <span class="py-3">02. Focus Ricerca</span>
+          <span class="py-3">03. Dove ci vediamo</span>
+          <span class="py-3">04. Occasioni per noi</span>
+        </div>
+      </nav>
+      <main class="max-w-3xl mx-auto px-4 py-8 space-y-8">
+        ${generateMainHTML()}
+      </main>
+      <footer class="bg-white border-t border-ng-border px-4 py-6 text-xs text-slate-500 text-center">
+        <p class="font-bold text-ng-navy">Principio Attivo · NextGen Chimici Farmaceutici</p>
+        <p class="mt-1">Fatto da giovani chimici farmaceutici per i giovani chimici farmaceutici in Italia.</p>
+      </footer>
     `;
   }
 
   // ═══════════════════════════════════════════════════════════════════════
-  // PREVIEW / PUBLISH
+  // PREVIEW
   // ═══════════════════════════════════════════════════════════════════════
-  document.getElementById('preview-toggle').onclick = () => {
-    document.getElementById('preview-body').innerHTML = generateHTML();
+  let previewTimer = null;
+  function schedulePreview() {
+    if (previewTimer) clearTimeout(previewTimer);
+    previewTimer = setTimeout(updatePreview, 400);
+  }
+
+  function updatePreview() {
+    const content = document.getElementById('mini-preview');
+    if (!content) return;
+    content.innerHTML = generateFullPreviewHTML();
+
+    // Stats
+    document.getElementById('stat-brief').textContent = state.brief.items.length;
+    document.getElementById('stat-events').textContent = state.events.items.length;
+    document.getElementById('stat-jobs').textContent = state.jobs.items.length;
+
+    // Scala
+    requestAnimationFrame(() => {
+      const wrapper = content.parentElement;
+      const scale = wrapper.clientWidth / 768;
+      content.style.transform = `scale(${scale})`;
+      wrapper.style.height = Math.min(content.scrollHeight * scale, 520) + 'px';
+    });
+  }
+
+  document.getElementById('btn-preview').onclick = () => {
+    document.getElementById('preview-body').innerHTML = generateFullPreviewHTML();
     document.getElementById('preview-modal').classList.remove('hidden');
   };
+  document.getElementById('mini-preview-open').onclick = () => document.getElementById('btn-preview').click();
   document.getElementById('preview-close').onclick = () => document.getElementById('preview-modal').classList.add('hidden');
-  document.getElementById('preview-modal').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.classList.add('hidden'); });
+  document.getElementById('preview-modal').addEventListener('click', e => {
+    if (e.target === e.currentTarget) e.currentTarget.classList.add('hidden');
+  });
 
-  document.getElementById('publish-btn').onclick = async () => {
+  // ═══════════════════════════════════════════════════════════════════════
+  // SAVE DRAFT TEAM
+  // ═══════════════════════════════════════════════════════════════════════
+  document.getElementById('btn-save-draft').onclick = async () => {
     const user = firebase.auth().currentUser;
-    if (!user) { toast('Devi essere loggato.', 'err'); return; }
-    if (!confirm('Pubblicare online? Il contenuto sarà visibile a tutti i lettori.')) return;
-
+    if (!user) return;
     try {
-      const html = generateHTML();
-      const now = new Date();
-      const ts = now.getTime();
-      const updatedAt = now.toLocaleString('it-IT', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
-
-      // Pubblica l'HTML (che index.html legge) + i dati strutturati per rollback
-      await firebase.database().ref('newsletter').set({
-        html: html,
-        updatedAt: updatedAt,
-        author: user.email,
-        content: state
+      const now = Date.now();
+      await firebase.database().ref('newsletter_draft').set({
+        content: state,
+        savedAt: now,
+        savedBy: user.email
       });
-      await firebase.database().ref('newsletter/content').set(state);
-      await firebase.database().ref('newsletter_history/' + ts).set({
-        content: state, html: html, updatedAt: updatedAt, author: user.email
-      });
-
       localStorage.removeItem(DRAFT_KEY);
-      toast('Pubblicato online!');
+      dirty = false;
+      document.getElementById('status-draft').textContent = `${formatTime(now)} · ${user.email}`;
+      document.getElementById('status-local').textContent = '—';
+      updateStatusStrip();
+      toast('Bozza condivisa col team salvata.');
     } catch (err) {
-      console.error('Publish error:', err);
-      toast('Errore: ' + (err.message || 'riprova'), 'err');
+      console.error(err);
+      toast('Errore salvataggio bozza: ' + (err.message || 'riprova'), 'err');
     }
   };
+
+  // ═══════════════════════════════════════════════════════════════════════
+  // RELOAD FROM ONLINE
+  // ═══════════════════════════════════════════════════════════════════════
+  document.getElementById('btn-reload').onclick = async () => {
+    if (dirty && !confirm('Ci sono modifiche non salvate. Ricaricare da online? Le modifiche locali andranno perse.')) return;
+    localStorage.removeItem(DRAFT_KEY);
+    await loadContent();
+  };
+
+  // ═══════════════════════════════════════════════════════════════════════
+  // PUBLISH
+  // ═══════════════════════════════════════════════════════════════════════
+  document.getElementById('btn-publish').onclick = async () => {
+    const user = firebase.auth().currentUser;
+    if (!user) { toast('Devi essere loggato.', 'err'); return; }
+    if (publishPending) return;
+
+    // Validazioni minime
+    const errors = [];
+    if (!state.meta.number) errors.push('Numero (sez. 01)');
+    if (!state.meta.date) errors.push('Data (sez. 01)');
+    if (!state.header.title) errors.push('Titolo testata (sez. 02)');
+    if (!state.focus.title) errors.push('Titolo studio (sez. 05)');
+    if (state.brief.items.length === 0) errors.push('Almeno 1 punto in "In Breve" (sez. 04)');
+    if (errors.length > 0) {
+      toast('Compila: ' + errors.join(', '), 'err');
+      return;
+    }
+
+    // Controllo conflitti
+    let conflict = null;
+    try {
+      const snap = await firebase.database().ref('newsletter/publishedAt').once('value');
+      const current = snap.val();
+      if (loadedPublishedAt && current && current !== loadedPublishedAt) {
+        conflict = { current };
+      }
+    } catch (e) {}
+
+    // Sommario
+    document.getElementById('publish-summary').innerHTML = `
+      <div class="flex justify-between"><span>Numero</span> <strong>N. ${esc(state.meta.number)} · ${esc(state.meta.date)}</strong></div>
+      <div class="flex justify-between"><span>In Breve</span> <strong>${state.brief.items.length} punti</strong></div>
+      <div class="flex justify-between"><span>Focus studio</span> <strong>${esc((state.focus.title || '').slice(0, 40))}${state.focus.title.length > 40 ? '…' : ''}</strong></div>
+      <div class="flex justify-between"><span>Eventi</span> <strong>${state.events.items.length}</strong></div>
+      <div class="flex justify-between"><span>Opportunità</span> <strong>${state.jobs.items.length}</strong></div>
+    `;
+
+    const warn = document.getElementById('publish-warning');
+    if (conflict) {
+      warn.classList.remove('hidden');
+      document.getElementById('publish-warning-text').textContent =
+        'Qualcuno ha pubblicato nel frattempo. Se procedi, la tua versione sostituirà quella nuova. Considera di ricaricare prima.';
+    } else {
+      warn.classList.add('hidden');
+    }
+
+    document.getElementById('publish-modal').classList.remove('hidden');
+  };
+
+  document.getElementById('publish-cancel').onclick = () => {
+    document.getElementById('publish-modal').classList.add('hidden');
+  };
+  document.getElementById('publish-modal').addEventListener('click', e => {
+    if (e.target === e.currentTarget) e.currentTarget.classList.add('hidden');
+  });
+
+  document.getElementById('publish-confirm').onclick = async () => {
+    if (publishPending) return;
+    publishPending = true;
+    const btn = document.getElementById('btn-publish');
+    const confirmBtn = document.getElementById('publish-confirm');
+    btn.disabled = true;
+    confirmBtn.disabled = true;
+    confirmBtn.textContent = 'Pubblicazione…';
+
+    try {
+      const user = firebase.auth().currentUser;
+      const html = generateMainHTML();
+      const now = Date.now();
+      const updatedAt = new Date(now).toLocaleString('it-IT', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
+
+      const payload = {
+        html: html,
+        content: state,
+        updatedAt: updatedAt,
+        publishedAt: now,
+        author: user.email
+      };
+
+      await firebase.database().ref('newsletter').set(payload);
+      await firebase.database().ref('newsletter_history/' + now).set(payload);
+      await firebase.database().ref('newsletter_draft').remove();
+
+      localStorage.removeItem(DRAFT_KEY);
+      dirty = false;
+      loadedPublishedAt = now;
+      document.getElementById('status-published').textContent = `${updatedAt} · ${user.email}`;
+      document.getElementById('status-draft').textContent = '—';
+      document.getElementById('status-local').textContent = '—';
+      updateStatusStrip();
+      document.getElementById('publish-modal').classList.add('hidden');
+      showSourceBanner('published', `Contenuto <strong>pubblicato online</strong> (${formatTime(now)}). I lettori lo vedono già.`);
+      toast('Pubblicato con successo!');
+    } catch (err) {
+      console.error('Publish error:', err);
+      toast('Errore pubblicazione: ' + (err.message || 'riprova'), 'err');
+    } finally {
+      publishPending = false;
+      btn.disabled = false;
+      confirmBtn.disabled = false;
+      confirmBtn.textContent = 'Sì, pubblica';
+    }
+  };
+
+  // ═══════════════════════════════════════════════════════════════════════
+  // HISTORY
+  // ═══════════════════════════════════════════════════════════════════════
+  document.getElementById('btn-history').onclick = async () => {
+    const body = document.getElementById('history-body');
+    body.innerHTML = '<div class="text-center text-sm text-slate-500 py-8">Caricamento…</div>';
+    document.getElementById('history-modal').classList.remove('hidden');
+
+    try {
+      const snap = await firebase.database().ref('newsletter_history').orderByKey().limitToLast(15).once('value');
+      const data = snap.val();
+      if (!data) {
+        body.innerHTML = '<div class="text-center text-sm text-slate-500 py-8">Nessuna pubblicazione registrata finora.</div>';
+        return;
+      }
+      const entries = Object.entries(data).sort((a, b) => +b[0] - +a[0]);
+      body.innerHTML = entries.map(([ts, v]) => {
+        const date = new Date(+ts).toLocaleString('it-IT', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
+        const num = v.content?.meta?.number || '?';
+        const title = v.content?.focus?.title || '(senza titolo)';
+        const isCurrent = +ts === loadedPublishedAt;
+        return `
+          <div class="rounded-xl border ${isCurrent ? 'border-emerald-300 bg-emerald-50' : 'border-slate-200 bg-white'} p-3 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-xs font-bold text-ng-navy">N. ${esc(num)}</span>
+                ${isCurrent ? '<span class="text-[10px] font-bold text-emerald-700 bg-emerald-200 px-1.5 py-0.5 rounded">ATTUALE</span>' : ''}
+              </div>
+              <div class="text-xs text-slate-600 truncate">${esc(title)}</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">${date} · ${esc(v.author || '?')}</div>
+            </div>
+            <button type="button" class="shrink-0 px-3 py-1.5 rounded-lg bg-ng-cyanSoft text-ng-ocean text-xs font-bold hover:bg-ng-ocean hover:text-white cursor-pointer" data-restore="${ts}">Ripristina</button>
+          </div>
+        `;
+      }).join('');
+
+      body.querySelectorAll('[data-restore]').forEach(b => b.onclick = () => {
+        const ts = b.dataset.restore;
+        const snapshot = data[ts];
+        if (!snapshot || !snapshot.content) return;
+        if (!confirm(`Ripristinare la versione del ${new Date(+ts).toLocaleString('it-IT')}?\n\nAttenzione: non viene pubblicata subito. Diventerà la tua bozza corrente.`)) return;
+        Object.assign(state, normalizeState(snapshot.content));
+        applyStateToUI();
+        updatePreview();
+        markDirty();
+        document.getElementById('history-modal').classList.add('hidden');
+        showSourceBanner('draft', `Versione del <strong>${new Date(+ts).toLocaleString('it-IT')}</strong> ripristinata come bozza. Premi Pubblica per renderla online.`);
+        toast('Snapshot ripristinato come bozza.');
+      });
+    } catch (err) {
+      console.error(err);
+      body.innerHTML = '<div class="text-center text-sm text-rose-600 py-8">Errore caricamento cronologia.</div>';
+    }
+  };
+  document.getElementById('history-close').onclick = () => document.getElementById('history-modal').classList.add('hidden');
+  document.getElementById('history-modal').addEventListener('click', e => {
+    if (e.target === e.currentTarget) e.currentTarget.classList.add('hidden');
+  });
+
+  // ═══════════════════════════════════════════════════════════════════════
+  // BUTTONS ADD
+  // ═══════════════════════════════════════════════════════════════════════
+  document.getElementById('add-brief-btn').onclick = () => {
+    state.brief.items.push({ lead:'', text:'' });
+    renderBriefItems(); markDirty(); schedulePreview();
+  };
+  document.getElementById('add-event-btn').onclick = () => {
+    state.events.items.push({ dateLabel:'', dateIcs:'', title:'', description:'', icsDays:1, icsLocation:'', icsDesc:'' });
+    renderEventItems(); markDirty(); schedulePreview();
+  };
+  document.getElementById('add-job-btn').onclick = () => {
+    state.jobs.items.push({ badge:'', badgeColor:'navy', deadline:'', title:'', description:'', linkText:'', linkUrl:'' });
+    renderJobItems(); markDirty(); schedulePreview();
+  };
+
+  // ═══════════════════════════════════════════════════════════════════════
+  // TOC SCROLL SPY
+  // ═══════════════════════════════════════════════════════════════════════
+  const tocLinks = document.querySelectorAll('.toc-link');
+  const sections = ['sec-meta','sec-header','sec-intro','sec-brief','sec-focus','sec-events','sec-jobs','sec-footer'];
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY + 200;
+    let cur = sections[0];
+    for (const id of sections) {
+      const el = document.getElementById(id);
+      if (el && el.offsetTop <= y) cur = id;
+    }
+    tocLinks.forEach(l => l.classList.toggle('active', l.dataset.toc === cur));
+  }, { passive: true });
+
+  // ═══════════════════════════════════════════════════════════════════════
+  // ESC CLOSE MODALS
+  // ═══════════════════════════════════════════════════════════════════════
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      ['preview-modal','publish-modal','history-modal'].forEach(id => {
+        document.getElementById(id)?.classList.add('hidden');
+      });
+    }
+  });
+
+  // ═══════════════════════════════════════════════════════════════════════
+  // WARNING BEFOREUNLOAD
+  // ═══════════════════════════════════════════════════════════════════════
+  window.addEventListener('beforeunload', (e) => {
+    if (dirty) { e.preventDefault(); e.returnValue = ''; }
+  });
 
   // ═══════════════════════════════════════════════════════════════════════
   // BOOT
